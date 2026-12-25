@@ -1,11 +1,11 @@
 # AskCrawl: real AI answers as JSON
 
-**AskCrawl asks your question on the ChatGPT, Gemini, Perplexity, Google AI, Doubao, DeepSeek, Yuanbao, Qwen and Kimi websites and mobile apps, and returns the answer text, the sources it used and, where the platform shows them, the searches it ran and its product cards.** You pay per answer, with no monthly fee. This repository has one page per question people ask, with code that was run and its output, and one page per platform, with a real saved answer.
+**AskCrawl asks your question on the ChatGPT, Gemini, Perplexity, Google AI, Doubao, DeepSeek, Yuanbao, Qwen and Kimi websites and mobile apps (46 surfaces), and returns the answer text, the sources it used (`cited` vs `found`), searches, product cards, optional full-page screenshots (23 surfaces, 21 conditional), platform share links (19 surfaces) and 12-month SHA-256 evidence.** You pay per answer, with no monthly fee. This repository has one page per question people ask, with code that was run and its output, and one page per platform, with a real saved answer.
 
-**用 AskCrawl 在豆包、DeepSeek、元宝、千问、Kimi、文心和 ChatGPT、Gemini、Perplexity 的网页和手机 App 里提问，拿回用户看到的回答原文和引用来源，平台有的还带搜索词和商品卡（JSON）。** 按条付费，没有月费。这个仓库一个问题一页，代码真跑过，附输出；一个入口一页，附一条真实回答。
+**用 AskCrawl 在豆包、DeepSeek、元宝、千问、Kimi、文心和 ChatGPT、Gemini、Perplexity 等 46 个入口的网页和手机 App 里提问，拿回用户看到的回答原文、引用来源（区分用进回答与只搜到）、搜索词、商品卡、整屏截图（23 端，21 端支持提到才截）和平台官方分享链接（19 端），支持国内 31 省与最高 241 国出口，同一个 Key 同时开放社媒搜索与被引原帖详情接口（JSON）。** 按条付费，没有月费。这个仓库一个问题一页，代码真跑过，附输出；一个入口一页，附一条真实回答。
 
 <!-- prices:start -->
-**46 platforms, from $0.0013 per answer.** ChatGPT $0.0018, Google AI Overviews $0.0016, Gemini $0.00225, Perplexity $0.0032, Doubao website from $0.00625, Doubao, Yuanbao and Qwen apps $0.0191, DeepSeek API $0.0064, DeepSeek app $0.0221. New accounts get $0.20 of trial credit for answers that cost up to $0.03 each, add-ons included: enough for about 111 ChatGPT answers or 10 from the Doubao app. [All prices](#platforms-and-prices) · [中文说明](#中文说明)
+**46 platforms, from $0.0013 per answer.** ChatGPT $0.0018, Google AI Overviews $0.0016, Gemini $0.00225, Perplexity $0.0032, Doubao website from $0.00625, Doubao, Yuanbao and Qwen apps $0.0191, DeepSeek API $0.0064, DeepSeek app $0.0221. New accounts get $0.20 of trial credit for answers that cost up to $0.03 each, add-ons included: enough for about 111 ChatGPT answers or 10 from the Doubao app. [All platforms & prices](docs/en/platforms/README.md) · [中文导航](#中文你想做什么)
 <!-- prices:end -->
 
 ## 中文：你想做什么
@@ -57,6 +57,6 @@ Without a key you get a saved real answer. Create a key in the [console](https:/
 
 ## More
 
-[Python client](https://github.com/askcrawlhq/askcrawl-python) · [Node.js client](https://github.com/askcrawlhq/askcrawl-node) · [Examples](https://github.com/askcrawlhq/examples) · [Docs](https://www.askcrawl.com/docs/) · [中文文档](https://www.askcrawl.com/zh/docs/) · [MCP](https://www.askcrawl.com/docs/mcp/) · support@askcrawl.com
+[Python client](https://github.com/askcrawlhq/askcrawl-python) ([PyPI](https://pypi.org/project/askcrawl/)) · [Node.js client](https://github.com/askcrawlhq/askcrawl-node) ([npm](https://www.npmjs.com/package/askcrawl)) · [MCP (`askcrawl-mcp`)](https://github.com/askcrawlhq/askcrawl-mcp) · [Examples](https://github.com/askcrawlhq/examples) · [Docs](https://www.askcrawl.com/docs/) · [中文文档](https://www.askcrawl.com/zh/docs/) · [MCP docs](https://www.askcrawl.com/docs/mcp/) · support@askcrawl.com
 
 Code samples are MIT licensed. Operated by Aurevant LLC. Not affiliated with the AI platforms named here.
