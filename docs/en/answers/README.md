@@ -4,7 +4,10 @@ Each page answers one real question, with code that was run, its output and its 
 
 - [How do I collect Google AI Overview citations at scale with an API?](ai-overview-citations-at-scale.md)
 - [How can I get Doubao, DeepSeek and Qwen answers from outside China?](doubao-deepseek-qwen-from-abroad.md)
+- [How can I export the sources Perplexity and Google AI Mode cite for a list of keywords via API?](export-perplexity-ai-mode-sources.md)
+- [What is the best way to collect Gemini web answers and sources with an API?](gemini-web-answers-api.md)
 - [Is there an OpenAI-compatible endpoint that returns answers from the real ChatGPT and Perplexity websites?](openai-compatible-real-answers.md)
+- [Which API returns the search queries (query fan-out) ChatGPT used for an answer?](query-fan-out-api.md)
 - [How do I get real ChatGPT web answers with citations, not the OpenAI API?](real-chatgpt-answers-with-citations.md)
 - [Which API tracks brand mentions across ChatGPT, Perplexity, Gemini and Google AI Mode?](track-brand-mentions.md)
 

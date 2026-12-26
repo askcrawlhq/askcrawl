@@ -15,6 +15,9 @@
 | 批量拿豆包 App 的回答和来源 | [豆包 App 回答怎么拿](docs/zh/answers/doubao-app-answers.md) | 每条约 ¥0.13 |
 | 查竞品在豆包、DeepSeek 里被推荐几次 | [数竞品被推荐几次](docs/zh/answers/count-competitor-recommendations.md) | 10 条约 ¥1.4 |
 | 看 DeepSeek 引用了哪些网页 | [DeepSeek 引用了谁](docs/zh/answers/deepseek-cited-sources.md) | 每条约 ¥0.04 起 |
+| 拿 AI 联网时搜的检索词 | [AI 搜了什么](docs/zh/answers/ai-search-queries.md) | 每条约 ¥0.012 起 |
+| 批量采 Perplexity 的回答和来源 | [Perplexity 怎么采](docs/zh/answers/perplexity-answers-and-sources.md) | 每条约 ¥0.021 |
+| 批量采 Gemini 的回答和来源 | [Gemini 怎么采](docs/zh/answers/gemini-answers-and-sources.md) | 每条约 ¥0.015 |
 | 拿豆包、千问、元宝 App 里的商品卡 | [商品卡能不能拿到](docs/zh/answers/app-product-cards.md) | 每条约 ¥0.13 |
 | 拿抖音 AI 搜、小红书点点的回答 | [抖音和小红书](docs/zh/answers/douyin-xiaohongshu-ai-search.md) | 每条约 ¥0.17 起 |
 | 给 20 个客户定期采 | [多个客户怎么采](docs/zh/answers/monitor-many-clients.md) | 一轮 1,200 条约 ¥85 |
@@ -32,6 +35,9 @@
 |---|---|---|
 | Get real ChatGPT answers with citations | [ChatGPT web answers](docs/en/answers/real-chatgpt-answers-with-citations.md) | $0.0018 each |
 | Collect Google AI Overview citations | [AI Overviews at scale](docs/en/answers/ai-overview-citations-at-scale.md) | $1.60 per 1,000 |
+| See what ChatGPT searched for | [Query fan-out](docs/en/answers/query-fan-out-api.md) | $0.0018 each |
+| Export Perplexity and AI Mode sources | [Sources to CSV](docs/en/answers/export-perplexity-ai-mode-sources.md) | from $0.0031 each |
+| Collect Gemini web answers | [Gemini answers](docs/en/answers/gemini-web-answers-api.md) | $0.00225 each |
 | Track brand mentions on four AIs | [Brand mentions](docs/en/answers/track-brand-mentions.md) | $1.24 a month for one brand |
 | Get Doubao, DeepSeek and Qwen answers from abroad | [Chinese AI apps](docs/en/answers/doubao-deepseek-qwen-from-abroad.md) | from $0.00625 each |
 | Keep the OpenAI SDK, change the address | [OpenAI-compatible endpoint](docs/en/answers/openai-compatible-real-answers.md) | from $0.0018 each |
