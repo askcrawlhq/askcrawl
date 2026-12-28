@@ -1,26 +1,26 @@
 # 千问 App 回答采集接口（`qwen.app`）
 
-用 AskCrawl 在千问 App 里提问：给它问题，返回回答原文、商品卡（JSON）。每条 $0.0191（约 ¥0.128），每千条 $19.10，没有月费，没采到不收费。
+用 AskCrawl 在千问 App 里提问：返回回答原文、商品卡（JSON）。要取检索词请[换入口](../reference/README.md#来源和检索词)，截图可选。基础版每条 `$0.0191`（约 ¥0.128），每千条 `$19.10`，没有月费，没采到不收费。
 
-## 跑一次
+## 免费读取固定样例
 
 ```bash
-pip install askcrawl
+python3 -m pip install askcrawl==0.4.4
 ```
 
 ```python
 from askcrawl import AskCrawl, DEMO_KEY
 
-client = AskCrawl(api_key=DEMO_KEY)  # 演示 Key，不用注册，返回下面这条。换成自己的 Key 就是现场采集
-run = client.ask_many("敏感肌用什么防晒霜比较好？", "qwen.app", max_price="0.04", idempotency_key="qwen-app-1")
-answer = next(a for a in run if a["engine"] == "qwen.app")
-print(answer["text"])
-print([c["url"] for c in answer["citations"] or []])
+client = AskCrawl(api_key=DEMO_KEY)  # 只读公开样例，不注册、不扣费
+answer = next(a for a in client.answers("00000000-0000-4000-8000-0000000de300")
+              if a["engine"] == "qwen.app")
+print(answer["prompt"], answer["text"])
+print([p.get("title") for p in answer["products"] or []])
 ```
 
-## 返回什么
+## 基础版样例节选
 
-2026-11-29 采的真实回答，正文截短：
+节选省略网址。2026-11-29 采的真实回答，正文截短：
 
 ```json
 {
@@ -33,8 +33,7 @@ print([c["url"] for c in answer["citations"] or []])
       "title": "芳珂防紫外线防晒霜孕妇可用",
       "price_text": "115.5",
       "seller": "万宁官方海外旗舰店",
-      "platform": "taobao",
-      "url": "http://a.m.taobao.com/i668973062457.htm?&ttid=201200%40qwen_iphone_10.4.0&sid=57c34c780597c88cd337678900ba633e"
+      "platform": "taobao"
     }
   ]
 }
@@ -46,13 +45,14 @@ print([c["url"] for c in answer["citations"] or []])
 
 ## 价格和时间
 
-- 基础版每条 $0.0191（约 ¥0.128）。按条付费，提交前免费报价，`max_price` 是整次的上限。
-- 新账户送 $0.20，约够 10 条。
+- 基础版每条 `$0.0191`（约 ¥0.128）。按条付费，提交前免费报价，`max_price` 是整次的上限。
+- 新账户送 `$0.20`，同时未结最多 100 条，单条含附加项最多 `$0.03`。只用基础版、不加选项，分批可问 10 条。
+- 采集失败免费。返回拒答或无回答状态时按所选档计费。
 - 多久出结果：一半在 96 秒内，九成在约 6 分钟内。
 
 ## 能选什么
 
-- **截图**：`screenshot=True`，截到才收费。同时给平台官方的分享链接，点开就是那次对话。
+- **截图**：基础版，用 `screenshot=True` 请求截图和平台分享链接。截到才另收 `$0.0191`。仅加图时每条最高 `$0.0382`。超过试用单条上限，需先充值。
 
 ## 适合做什么
 
@@ -60,11 +60,13 @@ print([c["url"] for c in answer["citations"] or []])
 
 ## 同一家的其他入口
 
-- [千问网页](qwen.web.md)：网页，每条 $0.00625。
-- [千问网页（可截图）](qwen.web_screenshot.md)：网页，每条 $0.0191。
-- [夸克搜索](quark.search.md)：网页，每条 $0.0191。
-- [夸克对话网页](quark.chat.md)：网页，每条 $0.0191。
+- [千问网页](qwen.web.md)：网页，每条 `$0.00625`。
+- [千问网页（可截图）](qwen.web_screenshot.md)：网页，每条 `$0.0191`。
+- [夸克搜索](quark.search.md)：网页，每条 `$0.0191`。
+- [夸克对话网页](quark.chat.md)：网页，每条 `$0.0191`。
 
-网页、App 和官方接口给的回答不一样，分开采、分开算。
+不同入口分开采、分开算。
 
-[全部入口](README.md) · [按问题找做法](../answers/README.md) · [文档](https://www.askcrawl.com/zh/docs/) · [建 Key](https://www.askcrawl.com/zh/console/keys/?utm_source=github-docs)
+[查看同平台的操作和输出](../answers/qwen-answers.md)
+
+[平台目录](README.md) · [按字段查](../reference/README.md) · [按问题找做法](../answers/README.md) · [官网参数与价格](https://www.askcrawl.com/zh/engines/qwen-app/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-qwen.app) · 2026-12-28 · [English](../../en/platforms/qwen.app.md)

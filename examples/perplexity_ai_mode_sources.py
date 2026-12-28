@@ -7,8 +7,13 @@ from askcrawl import AskCrawl
 client = AskCrawl()
 keywords = ["best password manager for families", "how to insulate an attic", "email marketing software for nonprofits",
             "is oat milk healthier than cow milk", "best time to buy plane tickets"]
-run = client.ask_many(keywords, ["perplexity.web", "google.ai_mode"], country="US",
-                      max_price="0.06", idempotency_key="docs-export-sources-1")
+job = dict(prompts=keywords,
+           engines=["perplexity.web", "google.ai_mode"], country="US")
+price = client.quote(**job)["max_charge"]
+print("Maximum in USD", price)
+if price != "0.0315" or input("Check the quote and balance. Type yes to submit: ") != "yes":
+    raise SystemExit("Nothing submitted")
+run = client.ask_many(**job, max_price="0.0315", idempotency_key="docs-export-sources-1")
 rows = run.citations()
 with open("sources.csv", "w", newline="", encoding="utf-8-sig") as f:
     table = csv.writer(f)

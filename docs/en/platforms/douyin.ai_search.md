@@ -1,24 +1,24 @@
 # Douyin AI Search answers API (`douyin.ai_search`)
 
-AskCrawl asks your question on Douyin AI Search and returns the full answer text as JSON. $0.0253 per answer, $25.30 per 1,000, no monthly fee. Answers that are not collected are free.
+AskCrawl asks your question on Douyin AI Search and returns the full answer text as JSON. Queries require thinking · optional screenshot. Basic: `$0.0253` per answer, `$25.30` per 1,000, no monthly fee. Answers that are not collected are free.
 
-## Run it
+## Read a free saved answer
 
 ```bash
-pip install askcrawl
+python3 -m pip install askcrawl==0.4.4
 ```
 
 ```python
 from askcrawl import AskCrawl, DEMO_KEY
 
-client = AskCrawl(api_key=DEMO_KEY)  # No sign-up: returns the saved answer below. Your own key collects live answers
-run = client.ask_many("敏感肌用什么防晒霜比较好？", "douyin.ai_search", max_price="0.06", idempotency_key="douyin-ai-search-1")
-answer = next(a for a in run if a["engine"] == "douyin.ai_search")
-print(answer["text"])
-print([c["url"] for c in answer["citations"] or []])
+client = AskCrawl(api_key=DEMO_KEY)  # Saved sample, no sign-up or charge
+answer = next(a for a in client.answers("00000000-0000-4000-8000-0000000de300")
+              if a["engine"] == "douyin.ai_search")
+print(answer["prompt"], answer["text"])
+print(answer["search_queries"])
 ```
 
-## What comes back
+## Basic sample excerpt
 
 A real answer captured on 2026-11-29, text shortened:
 
@@ -39,26 +39,23 @@ A real answer captured on 2026-11-29, text shortened:
 
 ## Price and time
 
-- $0.0253 per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
-- New accounts get $0.20, enough for about 7 answers here.
+- `$0.0253` per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
+- New accounts get `$0.20` in trial credit. Up to 100 answers can be outstanding at once. The limit per answer, including add-ons, is `$0.03`. Across jobs this covers 7 basic answers without add-ons.
+- Failed collections are free. Returned refusals and no-answer results are billed at the selected tier.
 - How long it takes: half within 65 s, 90% within 80 s.
 
 ## Options
 
-- **Region**: 31 verified locations.
-- **Thinking mode**: `thinking=True`, $0.0191 extra when it was used. It is what returns the searches the AI ran.
-- **Screenshot**: `screenshot=True`, charged only when captured. It comes with the platform's own share link to that conversation.
-
-## Good for
-
-- See which videos are used in answers
+- **Location**: basic province via `region="广东"`. Check `conditions.actual`. Leave unknown values blank.
+- **Thinking mode**: `thinking=True`, `$0.0191` extra when it was used. Top up first. The maximum exceeds the trial limit per answer. It is what returns the searches the AI ran.
+- **Screenshot**: Basic tier. Use `screenshot=True` to request a screenshot and the platform’s share link. Add `$0.0191` only if captured. With no other add-ons, the maximum is `$0.0444` per result. This exceeds the trial limit per answer. Top up first.
 
 ## Same company, other surfaces
 
-- [Doubao Web](doubao.web.md): website, $0.0191 per answer.
-- [Doubao Web (signed out)](doubao.web_signed_out.md): website, $0.00625 per answer.
-- [Doubao App](doubao.app.md): mobile app, $0.0191 per answer.
+- [Doubao Web](doubao.web.md): website, `$0.0191` per answer.
+- [Doubao Web (signed out)](doubao.web_signed_out.md): website, `$0.00625` per answer.
+- [Doubao App](doubao.app.md): mobile app, `$0.0191` per answer.
 
-The website, the app and the official API give different answers. Collect and count them separately.
+Keep results from different surfaces separate.
 
-[All platforms](README.md) · [Find it by question](../answers/README.md) · [Docs](https://www.askcrawl.com/docs/) · [Get a key](https://www.askcrawl.com/console/keys/?utm_source=github-docs)
+[All platforms](README.md) · [Find by field](../reference/README.md) · [Questions](../answers/README.md) · [Options and pricing](https://www.askcrawl.com/engines/douyin-ai-search/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-douyin.ai_search) · 2026-12-28 · [中文](../../zh/platforms/douyin.ai_search.md)

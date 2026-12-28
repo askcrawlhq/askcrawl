@@ -1,26 +1,26 @@
 # Google AI Mode 回答采集接口（`google.ai_mode`）
 
-用 AskCrawl 在Google AI Mode 里提问：给它问题，返回回答原文、引用来源（标出哪些用进了回答）、商品卡（JSON）。每条 $0.0031（约 ¥0.021），每千条 $3.10，没有月费，没采到不收费。
+用 AskCrawl 在 Google AI Mode 里提问：返回回答原文、商品卡（JSON）。可区分引用和仅列出，要取检索词请[换入口](../reference/README.md#来源和检索词)，截图可选。基础版每条 `$0.0031`（约 ¥0.021），每千条 `$3.10`，没有月费，没采到不收费。
 
-## 跑一次
+## 免费读取固定样例
 
 ```bash
-pip install askcrawl
+python3 -m pip install askcrawl==0.4.4
 ```
 
 ```python
 from askcrawl import AskCrawl, DEMO_KEY
 
-client = AskCrawl(api_key=DEMO_KEY)  # 演示 Key，不用注册，返回下面这条。换成自己的 Key 就是现场采集
-run = client.ask_many("Which running shoes are best for flat feet?", "google.ai_mode", max_price="0.01", idempotency_key="google-ai-mode-1")
-answer = next(a for a in run if a["engine"] == "google.ai_mode")
-print(answer["text"])
-print([c["url"] for c in answer["citations"] or []])
+client = AskCrawl(api_key=DEMO_KEY)  # 只读公开样例，不注册、不扣费
+answer = next(a for a in client.answers("00000000-0000-4000-8000-0000000de300")
+              if a["engine"] == "google.ai_mode")
+print(answer["prompt"], answer["text"])
+print([c.get("cited") for c in answer["citations"] or []])
 ```
 
-## 返回什么
+## 基础版样例节选
 
-2026-11-29 采的真实回答，正文截短，12 条来源只列 2 条：
+节选省略网址。2026-11-29 采的真实回答，正文截短，12 条来源只列 2 条：
 
 ```json
 {
@@ -30,12 +30,12 @@ print([c["url"] for c in answer["citations"] or []])
   "text": "The best running shoes for flat feet are stability trainers that use wide bases and gentle sidewalls to prevent excessive inward rolling (overpronation) without…",
   "citations": [
     {
-      "url": "https://runrepeat.com/guides/best-flat-feet-running-shoes",
+      "position": 1,
       "title": "7 Best Running Shoes For Flat Feet in 2026 | RunRepeat",
       "cited": true
     },
     {
-      "url": "https://www.jdsports.com/sole-source/guides/running-shoes-for-flat-feet",
+      "position": 2,
       "title": "Best Running Shoes for Flat Feet in 2026: Top Stability Pick",
       "cited": true
     }
@@ -43,8 +43,7 @@ print([c["url"] for c in answer["citations"] or []])
   "products": [
     {
       "title": "ASICS Men's Gel-Kayano 32",
-      "price_text": "$65.00",
-      "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462916262395637,imageDocid:14678021881497488437,gpcid:14740918848132291692,headlineOfferDocid:9712389529670596047,catalogid:14940176280313109889,productDocid:16215925634948582430,rds:PC_14740918848132291692%7CPROD_PC_14740918848132291692&q=product&sa=X&ved=2ahUKEwjy9KKN_KyYAxW9Nt4AHQqJE-sQgLcPeggIAggBCBQQAQ"
+      "price_text": "$65.00"
     }
   ]
 }
@@ -52,32 +51,33 @@ print([c["url"] for c in answer["citations"] or []])
 
 | 字段 | 是什么 | 拿来做什么 |
 |---|---|---|
-| `citations` | 回答用到的网页，尽量标出进正文还是只搜到 | 找出 AI 信任的网站和页面 |
+| `citations` | 来源和引用标记 | 按网址对照原文 |
 | `products` | 商品、价格、标签、评分、卖家报价等 | 看自家商品有没有被推荐 |
 | `places` | 回答里列出的门店、餐厅、酒店：店名、地址、电话、评分、营业状态和坐标 | 问“附近哪家好”，看自己的店在不在里面、排第几 |
 
+逐条看 `cited`。只有 `true` 算明确引用，`false` 表示仅列出，`null` 或缺失表示未知。
+
 ## 价格和时间
 
-- 基础版每条 $0.0031（约 ¥0.021）。按条付费，提交前免费报价，`max_price` 是整次的上限。
-- 新账户送 $0.20，约够 64 条。
+- 基础版每条 `$0.0031`（约 ¥0.021）。按条付费，提交前免费报价，`max_price` 是整次的上限。
+- 新账户送 `$0.20`，同时未结最多 100 条，单条含附加项最多 `$0.03`。只用基础版、不加选项，分批可问 64 条。
+- 采集失败免费。返回拒答或无回答状态时按所选档计费。
 - 多久出结果：一半在 45 秒内，九成在 92 秒内。
 
 ## 能选什么
 
-- **地区**：`country` 或省份可选，验证过 206 个。
-- **截图**：`screenshot=True`，截到才收费。
+- **地区**：basic 可选国家 `country` 可选州 可选城市。按 `conditions.actual` 核对，未知留空。
+- **截图**：基础版，用 `screenshot=True` 请求截图。截到才另收 `$0.0005`。仅加图时每条最高 `$0.0036`。
 
 ## 适合做什么
 
-- 看引用了哪些网站
-- 看推荐了哪些商品
-- 看各城市推荐了哪些门店
+- 分开列出明确引用的网址、商品卡和门店，按实际城市核对门店名单
 
 ## 同一家的其他入口
 
-- [Gemini 网页](gemini.web.md)：网页，每条 $0.00225。
-- [Google AI 概览](google.ai_overview.md)：网页，每条 $0.0016。
+- [Gemini 网页](gemini.web.md)：网页，每条 `$0.00225`。
+- [Google AI 概览](google.ai_overview.md)：网页，每条 `$0.0016`。
 
-网页、App 和官方接口给的回答不一样，分开采、分开算。
+不同入口分开采、分开算。
 
-[全部入口](README.md) · [按问题找做法](../answers/README.md) · [文档](https://www.askcrawl.com/zh/docs/) · [建 Key](https://www.askcrawl.com/zh/console/keys/?utm_source=github-docs)
+[平台目录](README.md) · [按字段查](../reference/README.md) · [按问题找做法](../answers/README.md) · [官网参数与价格](https://www.askcrawl.com/zh/engines/google-ai-mode/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-google.ai_mode) · 2026-12-28 · [English](../../en/platforms/google.ai_mode.md)

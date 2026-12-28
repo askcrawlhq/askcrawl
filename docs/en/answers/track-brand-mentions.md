@@ -1,12 +1,14 @@
 # Which API tracks brand mentions across ChatGPT, Perplexity, Gemini and Google AI Mode?
 
-AskCrawl asks your questions on all four in one call, then tells you which brands the answers recommend, how often yours is mentioned and how often your site is cited. The run below is 24 answers for $0.0621. You pay per answer, with no monthly fee or seats.
+AskCrawl asks your questions on all four in one call, then tells you which brands the answers recommend, how often yours is mentioned and how often your site is cited. The run below is 24 answers for `$0.0621`. You pay per answer, with no monthly fee or seats.
 
 ## Run it
 
+**Maximum for 3 prompts × 4 engines × 2 samples is `$0.0621`.** Check your balance and the free quote. Type `yes` to submit. A changed total stops the script. Failed collections are free. Refusals and no-answer results are billed. Each answer including add-ons must stay within the [trial limit](https://www.askcrawl.com/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-track-brand-mentions#topup) of `$0.03` when using trial credit.
+
 ```bash
 pip install askcrawl
-export ASKCRAWL_API_KEY="your key"   # https://www.askcrawl.com/console/keys/
+export ASKCRAWL_API_KEY="your key"   # https://www.askcrawl.com/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-track-brand-mentions
 ```
 
 ```python
@@ -14,8 +16,13 @@ from askcrawl import AskCrawl
 
 client = AskCrawl()
 prompts = ["best crm for a small business", "easiest crm for a sales team of five", "best free crm"]
-run = client.ask_many(prompts, ["chatgpt.web", "perplexity.web", "google.ai_mode", "gemini.web"], samples=2,
-                      max_price="0.12", idempotency_key="docs-mentions-1")
+job = dict(prompts=prompts,
+           engines=["chatgpt.web", "perplexity.web", "google.ai_mode", "gemini.web"], samples=2)
+price = client.quote(**job)["max_charge"]
+print("Maximum in USD", price)
+if price != "0.0621" or input("Check the quote and balance. Type yes to submit: ") != "yes":
+    raise SystemExit("Nothing submitted")
+run = client.ask_many(**job, max_price="0.0621", idempotency_key="docs-mentions-1")
 print(len(run.answered), "answers, cost $" + run.charged)
 for each in run.recommendations()[:6]:                       # who the answers recommend
     print(each["name"], each["count"], each["engines"])
@@ -24,7 +31,7 @@ for row in client.visibility([run.job_id], brand="HubSpot", domains=["hubspot.co
     print(row["engine"], f"HubSpot mentioned {seen['count']}/{seen['sample_size']}, site cited {cited['count']}/{cited['sample_size']}")
 ```
 
-Output on December 23, 2026:
+Output from December 23, 2026. Costs shown come from the API response. See your statement for final charges.
 
 ```text
 24 answers, cost $0.0621
@@ -52,10 +59,14 @@ perplexity.web HubSpot mentioned 6/6, site cited 0/0
 
 `create_monitor` repeats the same questions daily or weekly and stops at the monthly limit you set. For agencies, submit one job per client: each job reports its own cost.
 
-| Setup | Answers a month | Cost a month |
+For each brand, ask 10 questions on ChatGPT web, Perplexity web, Google AI Mode and Gemini web, three times per engine each week. This costs `$0.3105` per brand per run. Its 120 answers exceed the trial limit of 100 outstanding answers and the `$0.20` credit. Use paid credit. The minimum top-up is `$10`. Paid credit never expires. Budget for the actual number of weekly runs in the month.
+
+| Setup | Answers | Cost |
 |---|--:|--:|
-| 1 brand: 10 questions × 4 platforms × 3 times, weekly | 480 | $1.24 |
-| 20 clients on the same setup | 9,600 | $24.84 |
+| 1 brand, 10 questions × 4 platforms × 3 samples, 4 weekly runs | 480 | `$1.242` |
+| 20 clients, 4 weekly runs each | 9,600 | `$24.84` |
+| 1 brand, 5 weekly runs | 600 | `$1.5525` |
+| 20 clients, 5 weekly runs each | 12,000 | `$31.05` |
 
 Want a report without writing code? `npx ai-visibility-tracker demo` opens a finished one.
 

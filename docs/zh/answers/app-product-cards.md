@@ -1,62 +1,55 @@
 # 豆包 App、千问 App、元宝 App 回答里的商品卡，能用接口拿到吗？
 
-能。用 AskCrawl 在这三个 App 里提问，返回的 `products` 就是商品卡：商品名、价格、店铺、平台和链接。编号是 `doubao.app`、`qwen.app`、`yuanbao.app`，每条都是 $0.0191（约 ¥0.128）。
+能。用 AskCrawl 在这三个 App 里提问，从 `products` 读取商品名、标价、店铺、平台和链接。具体字段可能为空。编号是 `doubao.app`、`qwen.app`、`yuanbao.app`，每条都是 `$0.0191`（约 ¥0.128）。
 
-## 真实结果
+## 先核对一张卡的价格
 
-2026-12-23 问“300 元以内的机械键盘推荐”，每家取前两张卡：
+豆包 App 的跑鞋样例里，首张卡片的 `price_text` 是 `2??`，数值字段 `price` 为空。给客户导出时保留遮价原文，数值列留空。填成 200 或 0 都会把均价算错。元宝 App 耳机样例里，OPPO Enco Free4 的标价是 399 CNY。这些是采集时卡片的标价，成交价需另核。
 
-| App | 商品 | 价格 | 店铺 | 卖在哪 |
-|---|---|--:|---|---|
-| 豆包 | 凌豹K98Pro机械键盘无线蓝牙三模电竞旋钮屏幕… | ¥1?? | 凌豹官方旗舰店 | 抖音 |
-| 豆包 | 前行者X87S机械键盘无线蓝牙三模客制化台式电脑… | ¥1?? | EWEADN前行者江西省日同数码专卖店 | 抖音 |
-| 元宝 | 迈从 G87 V3 | ¥299 | MCHOSE 迈从官方旗舰店 | 京东 |
-| 元宝 | 狼蛛 F87 Pro | ¥199 | 狼蛛外设京东自营旗舰店 | 京东 |
-| 千问 | VGN S99单键开槽无线机械键盘 | ¥279.00 | VGN数码旗舰店 | 淘宝 |
-| 千问 | 【官方旗舰店】罗技K868无线三模客制化机械键盘… | ¥299.00 | 罗技官方旗舰店 | 淘宝 |
+[公开样例整包](https://www.askcrawl.com/samples/all.json)里，下列三条基础版记录问的题不同。它们用来核对字段，各自独立，不能按卡片多少给平台排名。
 
-豆包 App 自己就把价格打码显示，返回的也是 `1??`。这一题里三家给的店不一样：豆包是抖音的店，元宝是京东，千问是淘宝。
+| App | 采集时间（UTC） | 原题 | 卡片数 |
+|---|---|---|---:|
+| 豆包 | 2026-11-29 14:54:13 | 扁平足适合穿什么跑步鞋？ | 3 |
+| 元宝 | 2026-11-29 16:57:45 | 500元以内的降噪耳机哪款值得买？ | 1 |
+| 千问 | 2026-11-29 14:31:27 | 敏感肌用什么防晒霜比较好？ | 4 |
 
-## 跑起来
-
-```bash
-pip install askcrawl
-export ASKCRAWL_API_KEY="你的 Key"   # https://www.askcrawl.com/zh/console/keys/
-```
+用 Python 3 运行[这个脚本](../../../examples/product_cards.py)。只读公开 JSON，免登录、免费。卡片按回答内的位置列出，最后三列依次为标价原文、数值、币种。`None` 表示空值。整个列表为空值时记未知，拿到空数组才记 0 张。
 
 ```python
-from askcrawl import AskCrawl
+import json
+from urllib.request import urlopen
 
-client = AskCrawl()
-run = client.ask_many("300 元以内的机械键盘推荐", ["doubao.app", "yuanbao.app", "qwen.app"],
-                      max_price="0.12", idempotency_key="docs-app-answers-1")
-for card in run.products():
-    print(card["engine"], card["position"], card["title"][:20], card["price_text"], card["seller"])
+with urlopen("https://www.askcrawl.com/samples/all.json", timeout=30) as response:
+    engines = json.load(response)["engines"]
+for engine in ["doubao.app", "yuanbao.app", "qwen.app"]:
+    answer = engines[engine]["basic"]
+    cards = answer.get("products")
+    print(engine, answer["evidence"]["captured_at"], answer["prompt"],
+          len(cards) if cards is not None else "未知")
+    for card in cards or []:
+        print(card["position"], card.get("title"), card.get("platform"),
+              card.get("price_text"), card.get("price"), card.get("currency"))
 ```
 
-2026-12-23 实跑的输出：
+2026-12-28 读取结果
 
 ```text
-doubao.app 1 凌豹K98Pro机械键盘无线蓝牙三模电竞 1?? 凌豹官方旗舰店
-doubao.app 2 前行者X87S机械键盘无线蓝牙三模客制化 1?? EWEADN前行者江西省日同数码专卖店
-doubao.app 3 RKR87机械键盘有线单模青轴茶轴电竞游 9? RK官方旗舰店
-yuanbao.app 1 迈从 G87 V3 299 MCHOSE 迈从官方旗舰店
-yuanbao.app 2 狼蛛 F87 Pro 199 狼蛛外设京东自营旗舰店
-yuanbao.app 3 VGN V98Pro V4 276 VGN京东自营旗舰店
-yuanbao.app 4 雷柏 V500PRO 110 雷柏京东自营旗舰店
-qwen.app 1 VGN S99单键开槽无线机械键盘 279.00 VGN数码旗舰店
-qwen.app 2 【官方旗舰店】罗技K868无线三模客制化 299.00 罗技官方旗舰店
-qwen.app 3 小方糖z82pro三模机械键盘无线蓝牙女 259.00 达尔优旗舰店
-qwen.app 4 ikbc 答案98三模客制化机械键盘 190.00 ikbc旗舰店
-qwen.app 5 黑峡谷全配列108键三模无线键盘 299.00 黑峡谷旗舰店
+doubao.app 2026-11-29T14:54:13Z 扁平足适合穿什么跑步鞋？ 3
+1 李宁烈骏9 ESSENTIAL男子跑鞋｜跑步鞋轻量回弹耐久运动鞋ARZV015 douyin 2?? None CNY
+2 361°赤焰6丨体考跑鞋推荐减震有氧慢轻便网面透气跑步男女跑鞋 douyin 2?? None CNY
+3 【燕麦风】ASICS亚瑟士新款GEL-KAYANO 32 男女稳定支撑跑步鞋 douyin 1??? None CNY
+yuanbao.app 2026-11-29T16:57:45Z 500元以内的降噪耳机哪款值得买？ 1
+1 OPPO Enco Free4 jd 399 399 CNY
+qwen.app 2026-11-29T14:31:27Z 敏感肌用什么防晒霜比较好？ 4
+1 芳珂防紫外线防晒霜孕妇可用 taobao 115.5 115.5 CNY
+2 日本NOV娜芙物理防晒隔离乳35g taobao 120.06 120.06 CNY
+3 John Jeff物理防晒乳霜防紫外线敏感肌日常通勤SPF35学生党姐夫 taobao 39.6 39.6 CNY
+4 【成毅同款】蜜丝婷敏感肌适用 taobao 54 54 CNY
 ```
 
-`run.products()` 把所有回答里的卡片摊成一行一张。不写代码：`askcrawl ask "300 元以内的机械键盘推荐" --engine doubao.app --json`。
+## 换成自己的商品
 
-## 能拿来做什么
+[同题采三个 App](doubao-app-answers.md) 时，先报价再确认。一个问题每端问一次，基础档最多 `$0.0573`。采集失败免费，拒答和无回答照常计费。把 `run.products()` 的每一行按回答编号和 `position` 归位，保留 `seller`、`platform` 和 `price_text`。看是否推荐时回到答复原句，卡片的位置只表示展示顺序。
 
-- 看自家商品有没有被推荐、排第几张、挂的是哪家店。
-- 看竞品上了哪些卡，价格多少。
-- 豆包 App 的回答里还会有直播间（`live_rooms`）和团购套餐（`local_deals`）。
-
-相关：[豆包 App](../platforms/doubao.app.md) · [元宝 App](../platforms/yuanbao.app.md) · [千问 App](../platforms/qwen.app.md)
+[豆包 App](../platforms/doubao.app.md) · [元宝 App](../platforms/yuanbao.app.md) · [千问 App](../platforms/qwen.app.md) · [计费规则](https://www.askcrawl.com/zh/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-app-product-cards#topup)

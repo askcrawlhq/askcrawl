@@ -1,24 +1,24 @@
 # iFLYTEK Spark website answers API (`spark.web`)
 
-AskCrawl asks your question on the iFLYTEK Spark website and returns the full answer text, its sources and the searches the AI ran as JSON. $0.0634 per answer, $63.40 per 1,000, no monthly fee. Answers that are not collected are free.
+AskCrawl asks your question on the iFLYTEK Spark website and returns the full answer text as JSON. Source list only, usage unknown · search queries available · for screenshots, [select an engine with image capture](../reference/README.md#screenshots-and-platform-links). Basic: `$0.0634` per answer, `$63.40` per 1,000, no monthly fee. Answers that are not collected are free.
 
-## Run it
+## Read a free saved answer
 
 ```bash
-pip install askcrawl
+python3 -m pip install askcrawl==0.4.4
 ```
 
 ```python
 from askcrawl import AskCrawl, DEMO_KEY
 
-client = AskCrawl(api_key=DEMO_KEY)  # No sign-up: returns the saved answer below. Your own key collects live answers
-run = client.ask_many("成都春熙路附近的火锅店推荐几家，最好有团购套餐", "spark.web", max_price="0.13", idempotency_key="spark-web-1")
-answer = next(a for a in run if a["engine"] == "spark.web")
-print(answer["text"])
-print([c["url"] for c in answer["citations"] or []])
+client = AskCrawl(api_key=DEMO_KEY)  # Saved sample, no sign-up or charge
+answer = next(a for a in client.answers("00000000-0000-4000-8000-0000000de300")
+              if a["engine"] == "spark.web")
+print(answer["prompt"], answer["text"])
+print([c.get("cited") for c in answer["citations"] or []])
 ```
 
-## What comes back
+## Basic sample excerpt
 
 A real answer captured on 2026-12-22, text shortened, 2 of 12 sources shown:
 
@@ -30,14 +30,18 @@ A real answer captured on 2026-12-22, text shortened, 2 of 12 sources shown:
   "text": "成都春熙路周边火锅选择很多，以下几家在本地口碑和团购性价比上都比较突出，供你参考：\n\n## 一、岳富贵老火锅（三倒拐街25号）\n这家是春熙路、太升南路商圈的老牌人气店，长期占据美团火锅人气榜前列，从春熙路地铁站步行约5分钟、太升南路地铁站B口约200米，逛完街步行可达，还提供免费行李寄存。\n\n- **特色**：主打\"老…",
   "citations": [
     {
+      "position": 1,
       "url": "https://www.sina.cn/gc/article/nkcwzty5131135.html",
       "title": "春熙路今晚去哪吃不踩坑?实测5家本地高分店，3类人群闭眼选+FAQ|春熙路美食|成都火锅推荐|不踩坑攻略|本地人常去|夜宵推荐_新浪新闻",
-      "site_name": "sina"
+      "site_name": "sina",
+      "cited": null
     },
     {
+      "position": 2,
       "url": "https://travel.voc.com.cn/news/202607/33313270.html",
       "title": "春熙路太古里逛完吃啥?岳富贵老火锅，人均80+不踩雷 - 娱乐 - 华声文旅 - 华声在线",
-      "site_name": "travel.voc.com.cn"
+      "site_name": "travel.voc.com.cn",
+      "cited": null
     }
   ],
   "search_queries": [
@@ -50,18 +54,23 @@ A real answer captured on 2026-12-22, text shortened, 2 of 12 sources shown:
 
 | Field | What it is | Use it to |
 |---|---|---|
-| `citations` | Pages behind the answer, marked as used in the answer or only found where possible | Find the sites and pages AI relies on |
+| `citations` | Sources listed on basic | Check URLs against the text |
 | `search_queries` | What the AI searched for before answering | Use them directly as topics and keywords |
 | `search_steps` | What each search asked and which pages it returned | Compare what was found with what was cited |
 | `reasoning` | The reasoning the platform displays | See how the AI compares brands |
 
+This engine lists sources. Keep usage unknown when counting citations.
+
 ## Price and time
 
-- $0.0634 per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
+- `$0.0634` per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
+- New accounts get `$0.20` in trial credit. Up to 100 answers can be outstanding at once. The limit per answer, including add-ons, is `$0.03`. The basic price exceeds this limit. Top up before asking your own questions.
+- Failed collections are free. Returned refusals and no-answer results are billed at the selected tier.
 - How long it takes: half within 91 s, 90% within about 2 min (5 runs on 2026-12-22).
 
 ## Options
 
+- Read the platform link in `evidence.share_url`.
 - **Thinking mode**: `thinking=True`, free.
 
 ## Good for
@@ -69,4 +78,4 @@ A real answer captured on 2026-12-22, text shortened, 2 of 12 sources shown:
 - See whether a brand is mentioned
 - See the pages each search returned
 
-[All platforms](README.md) · [Find it by question](../answers/README.md) · [Docs](https://www.askcrawl.com/docs/) · [Get a key](https://www.askcrawl.com/console/keys/?utm_source=github-docs)
+[All platforms](README.md) · [Find by field](../reference/README.md) · [Questions](../answers/README.md) · [Options and pricing](https://www.askcrawl.com/engines/spark-web/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-spark.web) · 2026-12-28 · [中文](../../zh/platforms/spark.web.md)

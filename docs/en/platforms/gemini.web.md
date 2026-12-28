@@ -1,24 +1,24 @@
 # Gemini website answers API (`gemini.web`)
 
-AskCrawl asks your question on the Gemini website and returns the full answer text and its sources, each marked as used or only found as JSON. $0.00225 per answer, $2.25 per 1,000, no monthly fee. Answers that are not collected are free.
+AskCrawl asks your question on the Gemini website and returns the full answer text as JSON. Citation flags · for search queries, [choose another engine](../reference/README.md#sources-and-search-queries) · optional screenshot. Basic: `$0.00225` per answer, `$2.25` per 1,000, no monthly fee. Answers that are not collected are free.
 
-## Run it
+## Read a free saved answer
 
 ```bash
-pip install askcrawl
+python3 -m pip install askcrawl==0.4.4
 ```
 
 ```python
 from askcrawl import AskCrawl, DEMO_KEY
 
-client = AskCrawl(api_key=DEMO_KEY)  # No sign-up: returns the saved answer below. Your own key collects live answers
-run = client.ask_many("What are the best noise cancelling headphones under $200?", "gemini.web", max_price="0.01", idempotency_key="gemini-web-1")
-answer = next(a for a in run if a["engine"] == "gemini.web")
-print(answer["text"])
-print([c["url"] for c in answer["citations"] or []])
+client = AskCrawl(api_key=DEMO_KEY)  # Saved sample, no sign-up or charge
+answer = next(a for a in client.answers("00000000-0000-4000-8000-0000000de300")
+              if a["engine"] == "gemini.web")
+print(answer["prompt"], answer["text"])
+print([c.get("cited") for c in answer["citations"] or []])
 ```
 
-## What comes back
+## Basic sample excerpt
 
 A real answer captured on 2026-11-29, text shortened, 2 of 10 sources shown:
 
@@ -30,11 +30,13 @@ A real answer captured on 2026-11-29, text shortened, 2 of 10 sources shown:
   "text": "The Sony ULT Wear and Sennheiser Accentum Plus are the strongest overall noise-cancelling headphones under $200, depending on whether you prioritize heavy bass …",
   "citations": [
     {
+      "position": 1,
       "url": "https://www.techradar.com/audio/headphones/the-best-noise-cancelling-headphones",
       "title": "The best noise cancelling headphones for all budgets ... - TechRadar",
       "cited": true
     },
     {
+      "position": 2,
       "url": "https://recordingnow.com/blog/best-noise-cancelling-headphones-under-100/",
       "title": "Best Noise Cancelling Over-Ear Headphones under $100 (2026)",
       "cited": true
@@ -45,32 +47,36 @@ A real answer captured on 2026-11-29, text shortened, 2 of 10 sources shown:
 
 | Field | What it is | Use it to |
 |---|---|---|
-| `citations` | Pages behind the answer, marked as used in the answer or only found where possible | Find the sites and pages AI relies on |
+| `citations` | Sources and citation flags | Check URLs against the text |
 | `follow_ups` | Questions the AI suggests next | Grow your question list |
 | `videos` | Videos in the answer, with author and length | Find videos and creators to work with |
-| `places` | Stores, restaurants and hotels the answer lists, with address, phone, rating, opening status and coordinates | Ask for the best places nearby and see whether your business is listed, and where |
+| `places` | Stores, restaurants and hotels the answer lists, with address, phone, rating, opening status and coordinates | Ask for nearby options, then check your store’s address and position in the list |
+
+Only `cited: true` counts as an explicit citation. `false` means listed only. Null or missing means unknown.
 
 ## Price and time
 
-- $0.00225 per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
-- New accounts get $0.20, enough for about 88 answers here.
+- `$0.00225` per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
+- New accounts get `$0.20` in trial credit. Up to 100 answers can be outstanding at once. The limit per answer, including add-ons, is `$0.03`. Across jobs this covers 88 basic answers without add-ons.
+- Failed collections are free. Returned refusals and no-answer results are billed at the selected tier.
 - How long it takes: half within 39 s, 90% within 78 s.
 
 ## Options
 
-- **Region**: 207 verified locations.
-- **Screenshot**: `screenshot=True`, charged only when captured.
+- **Location**: basic choose country `country` US states. Check `conditions.actual`. Leave unknown values blank.
+- **Screenshot**: Basic tier. Use `screenshot=True` to request a screenshot. Add `$0.0005` only if captured. With no other add-ons, the maximum is `$0.00275` per result.
 
 ## Good for
 
-- See whether a brand is mentioned
-- See which sites are cited
+- Locate the brand mention and export URLs marked `cited: true` for that answer
 
 ## Same company, other surfaces
 
-- [Google AI Overviews](google.ai_overview.md): website, $0.0016 per answer.
-- [Google AI Mode](google.ai_mode.md): website, $0.0031 per answer.
+- [Google AI Overviews](google.ai_overview.md): website, `$0.0016` per answer.
+- [Google AI Mode](google.ai_mode.md): website, `$0.0031` per answer.
 
-The website, the app and the official API give different answers. Collect and count them separately.
+Keep results from different surfaces separate.
 
-[All platforms](README.md) · [Find it by question](../answers/README.md) · [Docs](https://www.askcrawl.com/docs/) · [Get a key](https://www.askcrawl.com/console/keys/?utm_source=github-docs)
+[Worked example and output](../answers/gemini-web-answers-api.md)
+
+[All platforms](README.md) · [Find by field](../reference/README.md) · [Questions](../answers/README.md) · [Options and pricing](https://www.askcrawl.com/engines/gemini-web/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-gemini.web) · 2026-12-28 · [中文](../../zh/platforms/gemini.web.md)

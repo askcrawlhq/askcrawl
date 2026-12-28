@@ -1,24 +1,24 @@
 # 蚂蚁阿福网页回答采集接口（`afu.web`）
 
-用 AskCrawl 在蚂蚁阿福网页里提问：给它问题，返回回答原文、引用来源（标出哪些用进了回答）、AI 搜过的词（JSON）。每条 $0.0221（约 ¥0.148），每千条 $22.10，没有月费，没采到不收费。
+用 AskCrawl 在蚂蚁阿福网页里提问：返回回答原文（JSON）。可区分引用和仅列出，可取检索词，截图可选。基础版每条 `$0.0221`（约 ¥0.148），每千条 `$22.10`，没有月费，没采到不收费。
 
-## 跑一次
+## 免费读取固定样例
 
 ```bash
-pip install askcrawl
+python3 -m pip install askcrawl==0.4.4
 ```
 
 ```python
 from askcrawl import AskCrawl, DEMO_KEY
 
-client = AskCrawl(api_key=DEMO_KEY)  # 演示 Key，不用注册，返回下面这条。换成自己的 Key 就是现场采集
-run = client.ask_many("扁平足适合穿什么跑步鞋？", "afu.web", max_price="0.05", idempotency_key="afu-web-1")
-answer = next(a for a in run if a["engine"] == "afu.web")
-print(answer["text"])
-print([c["url"] for c in answer["citations"] or []])
+client = AskCrawl(api_key=DEMO_KEY)  # 只读公开样例，不注册、不扣费
+answer = next(a for a in client.answers("00000000-0000-4000-8000-0000000de300")
+              if a["engine"] == "afu.web")
+print(answer["prompt"], answer["text"])
+print([c.get("cited") for c in answer["citations"] or []])
 ```
 
-## 返回什么
+## 基础版样例节选
 
 2026-11-29 采的真实回答，正文截短，33 条来源只列 2 条：
 
@@ -30,16 +30,18 @@ print([c["url"] for c in answer["citations"] or []])
   "text": "**结论先行**：扁平足并不等于“必须穿最强支撑的跑鞋”。选鞋的核心是**是否有症状、是否存在过度内旋相关不适或损伤史**，以及**穿着舒适度**。对多数有症状或存在明显过度内旋表现的跑者，优先考虑**稳定型或支撑型跑鞋**，必要时配合**带足弓支撑与内侧楔形结构的鞋垫**；若无症状，则以**舒适、合脚、轻量**为优先…",
   "citations": [
     {
-      "url": "https://mdn.alipayobjects.com/medlib_data/afts/file/ucmPSKqgufQAAAAAgCAAAAgAnJhPAQFr",
-      "title": "Design feature combinations effects of running shoe on plantar pressure during heel landing: A finite element analysis with Taguchi optimization approach",
-      "site_name": "阿里云CDN",
-      "cited": true
+      "position": 1,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35660425/",
+      "title": "The effects of foot orthosis and low-dye tape on lower limb joint angles and moments during running in individuals with pes planus",
+      "site_name": "PubMed",
+      "cited": false
     },
     {
-      "url": "https://www.clinicalkey.com/#!/content/journal/1-s2.0-S0966636225002334",
-      "title": "Effects of foot orthoses on lower extremity joint kinematics and kinetics in runners with asymptomatic flatfeet: A systematic review and meta-analysis",
-      "site_name": "ClinicalKey",
-      "cited": true
+      "position": 2,
+      "url": "https://mdn.alipayobjects.com/medlib_data/afts/file/-7ULT4PbfdkAAAAAgCAAAAgAnJhPAQFr",
+      "title": "Change of In-Shoe Plantar Pressure According to Types of Shoes (Flat Shoes, Running Shoes, and High Heels)",
+      "site_name": "阿里云CDN",
+      "cited": false
     }
   ],
   "search_queries": [
@@ -52,23 +54,26 @@ print([c["url"] for c in answer["citations"] or []])
 
 | 字段 | 是什么 | 拿来做什么 |
 |---|---|---|
-| `citations` | 回答用到的网页，尽量标出进正文还是只搜到 | 找出 AI 信任的网站和页面 |
+| `citations` | 来源和引用标记 | 按网址对照原文 |
 | `search_queries` | AI 回答前实际搜索的词 | 直接变成选题和关键词 |
+
+逐条看 `cited`。只有 `true` 算明确引用，`false` 表示仅列出，`null` 或缺失表示未知。
 
 ## 价格和时间
 
-- 基础版每条 $0.0221（约 ¥0.148）。按条付费，提交前免费报价，`max_price` 是整次的上限。
-- 新账户送 $0.20，约够 9 条。
+- 基础版每条 `$0.0221`（约 ¥0.148）。按条付费，提交前免费报价，`max_price` 是整次的上限。
+- 新账户送 `$0.20`，同时未结最多 100 条，单条含附加项最多 `$0.03`。只用基础版、不加选项，分批可问 9 条。
+- 采集失败免费。返回拒答或无回答状态时按所选档计费。
 - 多久出结果：一半在约 2 分钟内，九成在约 3 分钟内。
 
 ## 能选什么
 
-- **地区**：`country` 或省份可选，验证过 31 个。
-- **深度思考**：`thinking=True`，用上了才加 $0.0191。
-- **截图**：`screenshot=True`，截到才收费。同时给平台官方的分享链接，点开就是那次对话。
+- **地区**：basic 选省 `region="广东"`。按 `conditions.actual` 核对，未知留空。
+- **深度思考**：`thinking=True`，用上了才加 `$0.0191`。超过试用单条上限，需先充值。
+- **截图**：基础版，用 `screenshot=True` 请求截图和平台分享链接。截到才另收 `$0.0191`。仅加图时每条最高 `$0.0412`。超过试用单条上限，需先充值。
 
 ## 适合做什么
 
 - 医疗健康类问题
 
-[全部入口](README.md) · [按问题找做法](../answers/README.md) · [文档](https://www.askcrawl.com/zh/docs/) · [建 Key](https://www.askcrawl.com/zh/console/keys/?utm_source=github-docs)
+[平台目录](README.md) · [按字段查](../reference/README.md) · [按问题找做法](../answers/README.md) · [官网参数与价格](https://www.askcrawl.com/zh/engines/afu-web/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-afu.web) · 2026-12-28 · [English](../../en/platforms/afu.web.md)

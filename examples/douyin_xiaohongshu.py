@@ -1,8 +1,13 @@
 from askcrawl import AskCrawl
 
 client = AskCrawl()
-run = client.ask_many("敏感肌用什么防晒霜比较好？", ["douyin.ai_search", "xiaohongshu.diandian"],
-                      max_price="0.30", idempotency_key="docs-douyin-xhs-1")
+job = dict(prompts=["敏感肌用什么防晒霜比较好？"],
+           engines=["douyin.ai_search", "xiaohongshu.diandian"])
+price = client.quote(**job)["max_charge"]
+print("本次最多花费（美元）", price)
+if price != "0.131" or input("核对报价和余额，确认提交请输入 yes ") != "yes":
+    raise SystemExit("未提交")
+run = client.ask_many(**job, max_price="0.131", idempotency_key="docs-douyin-xhs-1")
 for a in run.answered:
     print("==", a["engine"], len(a["text"]), "字")
     print(a["text"][:150].replace("\n", " "))

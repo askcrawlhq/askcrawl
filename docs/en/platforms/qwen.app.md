@@ -1,26 +1,26 @@
 # Qwen App answers API (`qwen.app`)
 
-AskCrawl asks your question on Qwen App and returns the full answer text and product cards as JSON. $0.0191 per answer, $19.10 per 1,000, no monthly fee. Answers that are not collected are free.
+AskCrawl asks your question on Qwen App and returns the full answer text and product cards as JSON. For search queries, [choose another engine](../reference/README.md#sources-and-search-queries) · optional screenshot. Basic: `$0.0191` per answer, `$19.10` per 1,000, no monthly fee. Answers that are not collected are free.
 
-## Run it
+## Read a free saved answer
 
 ```bash
-pip install askcrawl
+python3 -m pip install askcrawl==0.4.4
 ```
 
 ```python
 from askcrawl import AskCrawl, DEMO_KEY
 
-client = AskCrawl(api_key=DEMO_KEY)  # No sign-up: returns the saved answer below. Your own key collects live answers
-run = client.ask_many("敏感肌用什么防晒霜比较好？", "qwen.app", max_price="0.04", idempotency_key="qwen-app-1")
-answer = next(a for a in run if a["engine"] == "qwen.app")
-print(answer["text"])
-print([c["url"] for c in answer["citations"] or []])
+client = AskCrawl(api_key=DEMO_KEY)  # Saved sample, no sign-up or charge
+answer = next(a for a in client.answers("00000000-0000-4000-8000-0000000de300")
+              if a["engine"] == "qwen.app")
+print(answer["prompt"], answer["text"])
+print([p.get("title") for p in answer["products"] or []])
 ```
 
-## What comes back
+## Basic sample excerpt
 
-A real answer captured on 2026-11-29, text shortened:
+URLs omitted. A real answer captured on 2026-11-29, text shortened:
 
 ```json
 {
@@ -33,8 +33,7 @@ A real answer captured on 2026-11-29, text shortened:
       "title": "芳珂防紫外线防晒霜孕妇可用",
       "price_text": "115.5",
       "seller": "万宁官方海外旗舰店",
-      "platform": "taobao",
-      "url": "http://a.m.taobao.com/i668973062457.htm?&ttid=201200%40qwen_iphone_10.4.0&sid=57c34c780597c88cd337678900ba633e"
+      "platform": "taobao"
     }
   ]
 }
@@ -46,13 +45,14 @@ A real answer captured on 2026-11-29, text shortened:
 
 ## Price and time
 
-- $0.0191 per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
-- New accounts get $0.20, enough for about 10 answers here.
+- `$0.0191` per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
+- New accounts get `$0.20` in trial credit. Up to 100 answers can be outstanding at once. The limit per answer, including add-ons, is `$0.03`. Across jobs this covers 10 basic answers without add-ons.
+- Failed collections are free. Returned refusals and no-answer results are billed at the selected tier.
 - How long it takes: half within 96 s, 90% within about 6 min.
 
 ## Options
 
-- **Screenshot**: `screenshot=True`, charged only when captured. It comes with the platform's own share link to that conversation.
+- **Screenshot**: Basic tier. Use `screenshot=True` to request a screenshot and the platform’s share link. Add `$0.0191` only if captured. With no other add-ons, the maximum is `$0.0382` per result. This exceeds the trial limit per answer. Top up first.
 
 ## Good for
 
@@ -60,11 +60,11 @@ A real answer captured on 2026-11-29, text shortened:
 
 ## Same company, other surfaces
 
-- [Qwen Web](qwen.web.md): website, $0.00625 per answer.
-- [Qwen Web (with screenshots)](qwen.web_screenshot.md): website, $0.0191 per answer.
-- [Quark AI Search](quark.search.md): website, $0.0191 per answer.
-- [Quark Chat](quark.chat.md): website, $0.0191 per answer.
+- [Qwen Web](qwen.web.md): website, `$0.00625` per answer.
+- [Qwen Web (with screenshots)](qwen.web_screenshot.md): website, `$0.0191` per answer.
+- [Quark AI Search](quark.search.md): website, `$0.0191` per answer.
+- [Quark Chat](quark.chat.md): website, `$0.0191` per answer.
 
-The website, the app and the official API give different answers. Collect and count them separately.
+Keep results from different surfaces separate.
 
-[All platforms](README.md) · [Find it by question](../answers/README.md) · [Docs](https://www.askcrawl.com/docs/) · [Get a key](https://www.askcrawl.com/console/keys/?utm_source=github-docs)
+[All platforms](README.md) · [Find by field](../reference/README.md) · [Questions](../answers/README.md) · [Options and pricing](https://www.askcrawl.com/engines/qwen-app/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-qwen.app) · 2026-12-28 · [中文](../../zh/platforms/qwen.app.md)

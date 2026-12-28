@@ -5,7 +5,13 @@ from askcrawl import AskCrawl
 
 client = AskCrawl()
 prompts = ["best espresso machine for beginners", "how to choose a home security camera", "best payroll software for a small business"]
-run = client.ask_many(prompts, "gemini.web", samples=3, country="US", max_price="0.05", idempotency_key="docs-gemini-en-1")
+job = dict(prompts=prompts,
+           engines=["gemini.web"], samples=3, country="US")
+price = client.quote(**job)["max_charge"]
+print("Maximum in USD", price)
+if price != "0.02025" or input("Check the quote and balance. Type yes to submit: ") != "yes":
+    raise SystemExit("Nothing submitted")
+run = client.ask_many(**job, max_price="0.02025", idempotency_key="docs-gemini-en-1")
 print(len(run.answered), "answers,", len(run.citations()), "sources, cost $" + run.charged)
 for name in run.recommendations()[:8]:
     print(name["name"], "recommended in", name["count"], "answers")

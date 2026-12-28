@@ -1,20 +1,29 @@
 # 抖音 AI 搜索和小红书点点的回答，能用接口批量获取吗？
 
-能。用 AskCrawl 的 `douyin.ai_search` 和 `xiaohongshu.diandian`：给一组问题，返回 AI 总结的回答原文；点点还返回它参考的笔记链接。抖音 AI 搜每条 $0.0253（约 ¥0.170），小红书点点每条 $0.1057（约 ¥0.708）。
+能。用 AskCrawl 的 `douyin.ai_search` 和 `xiaohongshu.diandian`：给一组问题，返回 AI 总结的回答原文；点点还返回列出的笔记链接。抖音 AI 搜每条 `$0.0253`（约 ¥0.170），小红书点点每条 `$0.1057`（约 ¥0.708）。
+
+点点一条就超过试用单条 `$0.03` 的上限，即使余额够也要先充值（`$10` 起，充值余额不过期）。只试抖音可改为只问 `douyin.ai_search`，重新报价，确认后同步更新核对金额、费用上限和请求编号。
 
 ## 跑起来
 
+**1 题 × 2 端，各问一次，合计最高 `$0.131`。** 先免费报价，核对可用余额后输入 `yes` 才提交。报价与示例不符时停止。采集失败免费，拒答和无回答照常计费。见[计费规则](https://www.askcrawl.com/zh/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-douyin-xiaohongshu-ai-search#topup)。
+
 ```bash
 pip install askcrawl
-export ASKCRAWL_API_KEY="你的 Key"   # https://www.askcrawl.com/zh/console/keys/
+export ASKCRAWL_API_KEY="你的 Key"   # https://www.askcrawl.com/zh/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-douyin-xiaohongshu-ai-search
 ```
 
 ```python
 from askcrawl import AskCrawl
 
 client = AskCrawl()
-run = client.ask_many("敏感肌用什么防晒霜比较好？", ["douyin.ai_search", "xiaohongshu.diandian"],
-                      max_price="0.30", idempotency_key="docs-douyin-xhs-1")
+job = dict(prompts=["敏感肌用什么防晒霜比较好？"],
+           engines=["douyin.ai_search", "xiaohongshu.diandian"])
+price = client.quote(**job)["max_charge"]
+print("本次最多花费（美元）", price)
+if price != "0.131" or input("核对报价和余额，确认提交请输入 yes ") != "yes":
+    raise SystemExit("未提交")
+run = client.ask_many(**job, max_price="0.131", idempotency_key="docs-douyin-xhs-1")
 for a in run.answered:
     print("==", a["engine"], len(a["text"]), "字")
     print(a["text"][:150].replace("\n", " "))
@@ -23,7 +32,7 @@ for a in run.answered:
 print("花费 $" + run.charged)
 ```
 
-2026-12-23 实跑的输出：
+2026-12-23 的输出，花费取自当次接口返回，最终结算以账单为准。
 
 ```text
 == douyin.ai_search 1092 字
@@ -36,11 +45,11 @@ print("花费 $" + run.charged)
 花费 $0.131
 ```
 
-点点的回答里直接写着“37%人推荐，参考74人经验”，链接就是它参考的笔记。
+点点的回答里直接写着“37%人推荐，参考74人经验”，笔记链接只能证明被列出，逐篇引用状态未知。需要引用标记时，按[点点 App](../platforms/xiaohongshu.diandian_app.md)的条件另行采集。
 
 ## 站内搜索也能一起查
 
-想知道 AI 为什么这么答，把同一个词在平台里搜一遍：`client.quote_sites(...)` 先报价，`client.search_sites(...)` 一个词同时搜多个平台。做法见[站内搜索文档](https://www.askcrawl.com/zh/docs/site-search/)。
+想知道 AI 为什么这么答，把同一个词在平台里搜一遍：`client.quote_sites(...)` 先报价，`client.search_sites(...)` 一个词同时搜多个平台。做法见[站内搜索文档](https://www.askcrawl.com/zh/docs/site-search/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-douyin-xiaohongshu-ai-search)。
 
 ## 同类入口
 
