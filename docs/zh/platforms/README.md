@@ -45,7 +45,7 @@ AskCrawl 能在这些 AI 的网页、手机 App 和官方接口里提问，拿�
 | [知乎直答](zhihu.zhida.md) | `zhihu.zhida` | 平台内 | 标记 |  |  | `$0.00765`（约 ¥0.051） |
 | [豆包 App](doubao.app.md) | `doubao.app` | 手机 App | 标记 | ✓ | ✓ | `$0.0191`（约 ¥0.128） |
 | [元宝 App](yuanbao.app.md) | `yuanbao.app` | 手机 App | 标记 |  | ✓ | `$0.0191`（约 ¥0.128） |
-| [千问 App](qwen.app.md) | `qwen.app` | 手机 App |  |  | ✓ | `$0.0191`（约 ¥0.128） |
+| [千问 App](qwen.app.md) | `qwen.app` | 手机 App | 标记 |  | ✓ | `$0.0191`（约 ¥0.128） |
 | [DeepSeek App](deepseek.app.md) | `deepseek.app` | 手机 App | 标记 | 需思考 |  | `$0.0221`（约 ¥0.148） |
 | [Kimi App](kimi.app.md) | `kimi.app` | 手机 App | 标记 | ✓ |  | `$0.0191`（约 ¥0.128） |
 | [文心 App](ernie.app.md) | `ernie.app` | 手机 App | 清单 |  | ✓ | `$0.0221`（约 ¥0.148） |

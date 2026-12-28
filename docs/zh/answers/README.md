@@ -4,6 +4,14 @@
 
 [按字段反查入口和档位](../reference/README.md) · [下载 CSV](../../fields.csv) · [English](../../en/answers/README.md)
 
+## 自己搭监测，或拿手机 App 里的回答
+
+- [有没有开源的 GEO 监测系统源码，能接豆包、DeepSeek、元宝？](open-source-geo-monitor.md)
+- [自己搭 GEO 监测平台，豆包、元宝、千问、DeepSeek 的回答数据从哪来？](geo-monitor-data-source.md)
+- [怎么批量采集千问 App 的回答、引用来源和商品卡？](qwen-app-answers.md)
+- [怎么批量采集 DeepSeek App 的回答和引用网址？](deepseek-app-answers.md)
+- [怎么自动截豆包、千问、DeepSeek、元宝 App 的回答？](app-answer-screenshots.md)
+
 ## 从现成的回答开始
 
 - [怎么拿到夸克 AI 搜索引用了哪些网页？](quark-ai-search.md)

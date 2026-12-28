@@ -45,7 +45,7 @@ xiaohongshu.diandian_web,basic,0.2113,web,unspecified,list,,web,0.0191,,,true,,n
 zhihu.zhida,basic,0.00765,embedded,unspecified,flag,,,,,,false,,none,,0,0,2000,true,https://www.askcrawl.com/samples/zhihu.zhida.json,2026-11-29T14:22:54Z,17,2,15,0,,,yes,,,,,,,,,,
 doubao.app,basic,0.0191,app,unspecified,flag,yes,app_screen,0.0191,with_screenshot,,true,0.0191,none,,0,0,2000,true,https://www.askcrawl.com/samples/doubao.app.json,2026-11-29T14:54:13Z,10,0,10,0,7,,,yes,,,yes,yes,yes,,,,
 yuanbao.app,basic,0.0191,app,unspecified,flag,,share_image,0.0191,with_screenshot,,true,0.0191,none,,0,0,2000,true,https://www.askcrawl.com/samples/yuanbao.app.json,2026-11-29T16:57:45Z,28,9,19,0,,,,yes,,,yes,,,,,,
-qwen.app,basic,0.0191,app,unspecified,,,app_screen,0.0191,with_screenshot,,true,,none,,0,0,2000,true,https://www.askcrawl.com/samples/qwen.app.json,2026-11-29T14:31:27Z,0,0,0,0,,,,yes,,,,,,,,,
+qwen.app,basic,0.0191,app,unspecified,flag,,app_screen,0.0191,with_screenshot,,true,,none,,0,0,2000,true,https://www.askcrawl.com/samples/qwen.app.json,2026-11-29T14:31:27Z,0,0,0,0,,,,yes,,,,,,,,,
 deepseek.app,basic,0.0221,app,unspecified,flag,thinking,share_page,0.0191,with_screenshot,,true,0.0191,none,,0,0,2000,true,https://www.askcrawl.com/samples/deepseek.app.json,2026-11-29T14:40:37Z,13,6,7,0,,,,,,,,,,,,,
 kimi.app,basic,0.0191,app,unspecified,flag,yes,unspecified,0.0191,with_screenshot,,true,0.0191,none,,0,0,2000,true,https://www.askcrawl.com/samples/kimi.app.json,2026-12-22T00:59:24.000Z,29,2,27,0,2,,,,,,,,,,,,
 ernie.app,basic,0.0221,app,unspecified,list,,unspecified,0.0191,with_screenshot,,true,,none,,0,0,2000,true,https://www.askcrawl.com/samples/ernie.app.json,2026-11-29T14:23:16Z,14,0,0,14,,,yes,yes,,yes,,,,,,,

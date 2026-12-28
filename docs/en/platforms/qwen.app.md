@@ -1,6 +1,6 @@
 # Qwen App answers API (`qwen.app`)
 
-AskCrawl asks your question on Qwen App and returns the full answer text and product cards as JSON. For search queries, [choose another engine](../reference/README.md#sources-and-search-queries) · optional screenshot. Basic: `$0.0191` per answer, `$19.10` per 1,000, no monthly fee. Answers that are not collected are free.
+AskCrawl asks your question on Qwen App and returns the full answer text and product cards as JSON. Citation flags · for search queries, [choose another engine](../reference/README.md#sources-and-search-queries) · optional screenshot. Basic: `$0.0191` per answer, `$19.10` per 1,000, no monthly fee. Answers that are not collected are free.
 
 ## Read a free saved answer
 
@@ -41,7 +41,10 @@ URLs omitted. A real answer captured on 2026-11-29, text shortened:
 
 | Field | What it is | Use it to |
 |---|---|---|
+| `citations` | Sources and citation flags | Check URLs against the text |
 | `products` | Products with price, label, rating, seller offers and more, where available | See whether your products are recommended |
+
+Only `cited: true` counts as an explicit citation. `false` means listed only. Null or missing means unknown.
 
 ## Price and time
 
@@ -56,6 +59,7 @@ URLs omitted. A real answer captured on 2026-11-29, text shortened:
 
 ## Good for
 
+- See which sites are cited
 - See Taobao products
 
 ## Same company, other surfaces

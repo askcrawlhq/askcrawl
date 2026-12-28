@@ -45,7 +45,7 @@ AskCrawl asks your question on these websites, mobile apps and official APIs and
 | [Zhihu Zhida](zhihu.zhida.md) | `zhihu.zhida` | platform | flags |  |  | `$0.00765` |
 | [Doubao App](doubao.app.md) | `doubao.app` | mobile app | flags | ✓ | ✓ | `$0.0191` |
 | [Tencent Yuanbao App](yuanbao.app.md) | `yuanbao.app` | mobile app | flags |  | ✓ | `$0.0191` |
-| [Qwen App](qwen.app.md) | `qwen.app` | mobile app |  |  | ✓ | `$0.0191` |
+| [Qwen App](qwen.app.md) | `qwen.app` | mobile app | flags |  | ✓ | `$0.0191` |
 | [DeepSeek App](deepseek.app.md) | `deepseek.app` | mobile app | flags | thinking |  | `$0.0221` |
 | [Kimi App](kimi.app.md) | `kimi.app` | mobile app | flags | ✓ |  | `$0.0191` |
 | [ERNIE (Wenxin) App](ernie.app.md) | `ernie.app` | mobile app | list |  | ✓ | `$0.0221` |
