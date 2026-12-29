@@ -1,6 +1,6 @@
 # AskCrawl：拿到豆包、DeepSeek、ChatGPT 的真实回答和引用来源 · AI answers API
 
-客户问豆包、DeepSeek、元宝、千问、ChatGPT“哪家好”时，AI 推荐了谁，引用了哪几页，自己又搜了什么词？把题交给 AskCrawl，拿回各家网页和 App 上的原话、来源链接和检索词，JSON 或表格都行。一个 Key 问 46 个入口，按条付费，没有月费，没采到不收费。
+客户问豆包、DeepSeek、元宝、千问、ChatGPT“哪家好”时，AI 推荐了谁，引用了哪几页，自己又搜了什么词？AskCrawl 是托管 API：把题交给它，拿回各家网页和 App 上的原话、来源链接和检索词，JSON 或表格都行。不用准备账号和手机，平台改版由我们跟着改。一个 Key 通用，按条付费，没有月费，没采到不收费。
 
 Ask ChatGPT, Perplexity, Gemini, Google AI, Doubao and DeepSeek on their own websites and apps. Get the answers, sources and searches back as JSON or CSV, paid per answer.
 

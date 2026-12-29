@@ -137,4 +137,4 @@ Python 用 `client.batch("题.csv", ["doubao.app", "deepseek.app"], samples=3, m
 
 2026-12-28 核过六端[基础档价格](https://www.askcrawl.com/zh/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-monitor-many-clients)。
 
-相关：[把豆包、DeepSeek 的回答接进 GEO 产品](https://www.askcrawl.com/zh/use-cases/geo-product/) · [数竞品被推荐几次](count-competitor-recommendations.md) · [给客户核对原答](verify-ai-answers.md) · [自己抓还是买接口](build-or-buy.md)
+相关：[把豆包、DeepSeek 的回答接进 GEO 产品](https://www.askcrawl.com/zh/use-cases/geo-product/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-monitor-many-clients) · [数竞品被推荐几次](count-competitor-recommendations.md) · [给客户核对原答](verify-ai-answers.md) · [自己抓还是买接口](build-or-buy.md)
