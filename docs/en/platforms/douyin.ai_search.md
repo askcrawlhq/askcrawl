@@ -20,7 +20,7 @@ print(answer["search_queries"])
 
 ## Basic sample excerpt
 
-A real answer captured on 2026-11-29, text shortened:
+AI-generated answers, kept as captured. AskCrawl has not fact-checked them. A real answer captured on 2026-11-29, text shortened:
 
 ```json
 {

@@ -20,7 +20,7 @@ print([p.get("title") for p in answer["products"] or []])
 
 ## 基础版样例节选
 
-真实回答，正文截短：
+回答由 AI 生成，AskCrawl 原样保存，没有核实其中的说法。真实回答，正文截短：
 
 ```json
 {

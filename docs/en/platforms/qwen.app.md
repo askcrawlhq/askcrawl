@@ -20,7 +20,7 @@ print([p.get("title") for p in answer["products"] or []])
 
 ## Basic sample excerpt
 
-URLs omitted. A real answer captured on 2026-11-29, text shortened:
+AI-generated answers, kept as captured. AskCrawl has not fact-checked them. URLs omitted. A real answer captured on 2026-11-29, text shortened:
 
 ```json
 {

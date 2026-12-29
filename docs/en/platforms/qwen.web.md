@@ -20,7 +20,7 @@ print([c.get("cited") for c in answer["citations"] or []])
 
 ## Basic sample excerpt
 
-URLs omitted. A real answer captured on 2026-11-29, text shortened, 2 of 10 sources shown:
+AI-generated answers, kept as captured. AskCrawl has not fact-checked them. URLs omitted. A real answer captured on 2026-11-29, text shortened, 2 of 10 sources shown:
 
 ```json
 {
