@@ -4,7 +4,9 @@
 
 ## 先看一份真实报告
 
-要 Python 3.9 以上。不注册，不用 Key，不联网，不收费。
+[点开看一份真实报告](https://www.askcrawl.com/zh/tools/geo-report-demo/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-open-source-geo-monitor)，看两期推荐换了谁，逐条核对回答原文。
+
+在本机离线看要 Python 3.9 以上。不注册，不用 Key，不联网，不收费。
 
 ```bash
 pip install geo-monitor
