@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "AskCrawl",
+  "description": "One API for the answers people see in ChatGPT, Perplexity, Gemini, Google AI, Doubao (豆包), DeepSeek, Yuanbao (元宝), Qwen (千问) and Kimi, on their websites and mobile apps. Returns answer text, sources with a used-or-only-listed flag, search queries, product cards and screenshots. Python, Node.js, command line and MCP.",
+  "folders": ["docs", "examples"],
+  "excludeFiles": ["LICENSE"],
+  "rules": [
+    "Install the package named askcrawl from PyPI or npm. Read the key from ASKCRAWL_API_KEY and never write it into code.",
+    "Try the code without an account first: api_key=DEMO_KEY returns saved real answers and costs nothing. DEMO_KEY ignores your own prompt.",
+    "Call client.quote(...) first. It is free. Pass its max_charge as max_price when you submit, so a job can never cost more than quoted.",
+    "For a table of questions run `askcrawl batch questions.csv --engines doubao.app,deepseek.app`. It quotes first, spends only with --max-spend, and resumes after a crash without charging twice.",
+    "One job takes 1 to 100 prompts, and prompts x engines x samples must be 500 or fewer. `askcrawl batch` and client.batch split larger lists for you.",
+    "Give each new submission its own idempotency_key. Reuse a key only to retry that same submission.",
+    "Pick the exact engine ID. doubao.app is the Doubao mobile app and doubao.web is its website. Their answers differ, so report them separately.",
+    "In citations, cited is true when the answer used the source, false when it was only listed, and null when the platform does not say. Never count null as false.",
+    "Check status before reading text. Answers that could not be collected are free and carry a reason. Leave them out of the denominator.",
+    "Ask each question several times (samples=3 or more) and report counts such as 7 of 10. A single answer is not a ranking."
+  ]
+}
