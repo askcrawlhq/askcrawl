@@ -2,8 +2,7 @@
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "AskCrawl",
   "description": "One API for the answers people see in ChatGPT, Perplexity, Gemini, Google AI, Doubao (豆包), DeepSeek, Yuanbao (元宝), Qwen (千问) and Kimi, on their websites and mobile apps. Returns answer text, sources with a used-or-only-listed flag, search queries, product cards and screenshots. Python, Node.js, command line and MCP.",
-  "folders": ["docs", "examples"],
-  "excludeFiles": ["LICENSE"],
+  "folders": ["docs/en"],
   "rules": [
     "Install the package named askcrawl from PyPI or npm. Read the key from ASKCRAWL_API_KEY and never write it into code.",
     "Try the code without an account first: api_key=DEMO_KEY returns saved real answers and costs nothing. DEMO_KEY ignores your own prompt.",
