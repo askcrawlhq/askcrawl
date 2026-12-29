@@ -5,7 +5,7 @@ AskCrawl asks your question on the Microsoft Copilot website and returns the ful
 ## Read a free saved answer
 
 ```bash
-python3 -m pip install askcrawl==0.4.4
+python3 -m pip install askcrawl
 ```
 
 ```python

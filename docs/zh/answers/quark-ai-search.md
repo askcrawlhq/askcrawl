@@ -17,7 +17,7 @@
 
 ## 把来源按三种状态统计
 
-装好 `python3 -m pip install askcrawl==0.4.4` 后运行这一段。它只读公开样例，花费 `$0`。
+装好 `python3 -m pip install askcrawl` 后运行这一段。它只读公开样例，花费 `$0`。
 
 ```python
 from collections import Counter

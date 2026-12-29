@@ -16,7 +16,7 @@
 
 ## 验收商品卡时为什么还要留空值
 
-装好 `python3 -m pip install askcrawl==0.4.4` 后读三份演示记录，费用 `$0`。
+装好 `python3 -m pip install askcrawl` 后读三份演示记录，费用 `$0`。
 
 ```python
 from askcrawl import AskCrawl, DEMO_KEY

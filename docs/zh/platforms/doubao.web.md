@@ -5,7 +5,7 @@
 ## 免费读取固定样例
 
 ```bash
-python3 -m pip install askcrawl==0.4.4
+python3 -m pip install askcrawl
 ```
 
 ```python

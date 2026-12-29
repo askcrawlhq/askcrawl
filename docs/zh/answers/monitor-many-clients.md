@@ -1,131 +1,106 @@
 # 20 个客户、每家 10 个问题、6 个 AI 平台，怎么定期采集回答？
 
-用 AskCrawl 每户一单，先看每单和合计报价，确认后再提交。拿到的回答单独记账，最后按客户分别交付周报。20 户 × 10 题 × 6 个入口，每户 60 条，基础档一轮合计 `$12.67`，需充值（`$10` 起，充值余额不过期）。无需自备平台账号。采集失败免费，拒答和无回答照常收费。
+把所有客户的题放进一张表，一条命令跑完。AskCrawl 按客户分单，断了接着跑，只补没采到的，最后给你一张按客户分的账单。20 户 × 10 题 × 6 个入口，每户 60 条，基础档一轮合计 `$12.67`，需充值（`$10` 起，充值余额不过期）。不用准备各平台的账号。没采到不收费，拒答和没出现 AI 回答的照常收费。
 
-## 跑起来
+## 先用两户试一遍
 
-安装 `pip install askcrawl`，在本机设置 `ASKCRAWL_API_KEY`（[建 Key](https://www.askcrawl.com/zh/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-monitor-many-clients)）。以下两段独立运行。报价会把题目发给 AskCrawl，不采集、不扣费。输入确认词才会向各端提问并花费余额。先用示例题，别填客户隐私。
+新账户的试用额度够跑这一轮。把下面三行存成 `题.csv`，编码选 UTF-8：
 
-新账户只试这段。两户各一题，每题问六个端各一次，一共 12 条，每户 `$0.06335`，合计 `$0.1267`。需有这么多剩余额度，且没有其他未结任务。打开结果看每个端的原句，失败或没有正文的单列。
-
-```python
-from decimal import Decimal
-from askcrawl import AskCrawl
-
-CLIENTS = {
-    "A": ("甲牌", ["小户型适合买什么扫地机器人？"]),
-    "B": ("乙牌", ["适合小公司的 CRM 有哪些？"]),
-}
-ENGINES = ["doubao.web_signed_out", "qwen.web", "baidu.ai_search", "deepseek.api", "yuanbao.web", "kimi.web"]
-client = AskCrawl()
-prices = {n: client.quote(q, ENGINES)["max_charge"] for n, (_, q) in CLIENTS.items()}
-total = sum(Decimal(v) for v in prices.values())
-print(prices, "合计美元", total)
-if total > Decimal("0.20") or input("确认花费请输入 yes ") != "yes":
-    raise SystemExit("未提交")
-for name, (brand, questions) in CLIENTS.items():
-    run = client.ask_many(questions, ENGINES, max_price=prices[name], idempotency_key=f"trial-{name}-1", retry_failed=0)
-    print(name, run.job_id, run.charged)
-    for a in run:
-        print(a["engine"], a["status"], a.get("text") or "无正文")
+```csv
+客户,题
+甲公司,小户型适合买什么扫地机器人？
+乙公司,适合小公司的 CRM 有哪些？
 ```
+
+装好命令行，填自己的 Key（[建 Key](https://www.askcrawl.com/zh/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-monitor-many-clients)），先免费报价：
+
+```bash
+pip install askcrawl
+export ASKCRAWL_API_KEY="你的 Key"
+askcrawl batch 题.csv --engines doubao.web_signed_out,qwen.web,baidu.ai_search,deepseek.api,yuanbao.web,kimi.web
+```
+
+```text
+一共 12 条回答（2 道题 × 6 个平台，2 个客户），分 2 单，整批最多 $0.1267。
+只报价，没有提交，没有收费。要跑就加上 --max-spend 0.1267
+```
+
+照它说的加上 `--max-spend 0.1267` 再跑，才会提交。整批可能超过这个数，就一单都不提交。
 
 ## 付费示例（需充值）
 
-20 × 10 × 6 是 1,200 条回答，20 单，每单 60 条，单户 `$0.6335`，一轮约 `$12.67`（约 ¥85）。基础版各问一次，不加截图。先看可用余额，预留整轮预算。试用余额不足。
+20 × 10 × 6 是 1,200 条回答，20 单，每单 60 条，单户 `$0.6335`，一轮约 `$12.67`（约 ¥85）。基础版各问一次，不加截图。把 20 家的 200 道题都写进同一张表，命令不变：
 
-下面用 20 个不同品类和代号演示。把代号、品牌和题目换成自己的，再开始新一轮。脚本在本地私有目录运行，同一轮只开一个进程，始终用同一账户。先看所有报价，单户或总额超限都会停。确认词只授权本轮显示的预算。每户的编号和报价保存在 `round-01` 中。
+```bash
+askcrawl batch 题.csv --engines doubao.web_signed_out,qwen.web,baidu.ai_search,deepseek.api,yuanbao.web,kimi.web --max-spend 12.67
+```
+
+- **断了怎么办？** 断网、关机都不要紧，再运行同一条命令就接着跑。提交过的不会再提交，也不会重复收费。结果文件夹里存着进度，别删。
+- **没采到的怎么办？** 自动补一次，不收没采到的钱。补完还没有的列在 `missing.csv`。
+- **同一道题两家都要呢？** 各写一行。每一单只装一个客户的题，回答和账单不会串。
+- **中途想加题？** 新题另存一张表再跑，只付新题的钱。改了原来那张表，会算成新的一批。
+
+跑完是一个文件夹：
+
+| 文件 | 给谁看 |
+|---|---|
+| `answers.csv` | 每条回答一行，带客户、题、平台和原文 |
+| `sources.csv` | AI 列了哪些网页。`used` 是用上了，`listed` 只列出，`unknown` 是平台没说 |
+| `searches.csv` | AI 自己搜了哪些词 |
+| `missing.csv` | 没采到、拒答、没出现 AI 回答的，写明收没收费 |
+| `costs.csv` | 每个客户花了多少，合计多少 |
+
+2026 年 12 月 29 日实跑过一批：两个客户、三道题，豆包网页和 DeepSeek 网页各问一次。中途掐断过一次，换一台环境接着跑，6 条都拿到了，一共收 `$0.1146`。账单原样：
+
+```text
+client,answers,answered,no_answer,refused,failed,jobs,charged_usd
+甲,4,4,0,0,0,1,0.0764
+乙,2,2,0,0,0,1,0.0382
+合计,6,6,0,0,0,2,0.1146
+```
+
+## 每家被提到几次
+
+把文件夹名和品牌换成自己的。只数正文里有没有出现品牌名，算不算推荐要[看原句](count-competitor-recommendations.md)。
 
 ```python
 import csv
-import hashlib
-import json
 from collections import Counter
-from decimal import Decimal
-from pathlib import Path
 
-from askcrawl import AskCrawl
+FOLDER = "题-23f23d"
+BRANDS = {"甲": "薇诺娜", "乙": "石头"}
 
-categories = "扫地机器人 降噪耳机 运动手表 显示器 投影仪 打印机 吸尘器 咖啡机 净水器 空气净化器 洗碗机 电饭锅 冰箱 空调 取暖器 加湿器 相机 路由器 阅读器 电脑椅".split()
-topics = "选哪款？ 哪款耐用？ 有什么平价款？ 新手怎么选？ 哪家售后好？ 常见误区有哪些？ 哪款容易维护？ 有什么高端款？ 怎么挑型号？ 哪些牌子值得比较？".split()
-clients = {f"C{i:02}": (f"品牌{i:02}", [c + t for t in topics])
-           for i, c in enumerate(categories, 1)}
-engines = ["doubao.web_signed_out", "qwen.web", "baidu.ai_search", "deepseek.api", "yuanbao.web", "kimi.web"]
-folder = Path("round-01")
-folder.mkdir(exist_ok=True)
-api = AskCrawl(max_retries=0)
-plan = {}
-for name, (brand, questions) in clients.items():
-    body = dict(prompts=questions, engines=engines, samples=1)
-    price = api.quote(**body)["max_charge"]
-    key = hashlib.sha256(json.dumps([folder.name, name, brand, body]).encode()).hexdigest()
-    path = folder / (name + ".json")
-    prior = json.loads(path.read_text()) if path.exists() else None
-    if prior and (prior["key"] != key or prior["price"] != price or not prior.get("job")):
-        raise SystemExit(f"{name} 输入或报价变动，或成单情况不明。先核对原任务。")
-    plan[name] = (body, price, key, path, prior)
-    print(name, price, "已有任务" if prior else "待提交")
-
-total = sum(Decimal(v[1]) for v in plan.values())
-print("整轮美元上限", total)
-if total > Decimal("12.67") or any(Decimal(v[1]) > Decimal("0.6335") for v in plan.values()):
-    raise SystemExit("超过预算，未提交")
-if input("确认按报价提交尚未开始的客户，请输入 yes ") != "yes":
-    raise SystemExit("未提交")
-
-rows = []
-for name, (body, price, key, path, prior) in plan.items():
-    if prior:
-        job_id = prior["job"]
-    else:
-        record = dict(key=key, price=price)
-        with path.open("x") as f:
-            json.dump(record, f)
-        job_id = api.ask(**body, max_price=price, idempotency_key=key)["id"]
-        temp = path.with_suffix(".tmp")
-        temp.write_text(json.dumps(dict(record, job=job_id)))
-        temp.replace(path)
-    job = api.wait(job_id)
-    answers = list(api.answers(job_id))
-    if len(answers) != len(body["prompts"]) * len(engines):
-        raise SystemExit(f"{name} 结果不齐，保留编号再查")
-    brand = clients[name][0]
-    print(name, job_id, job["charged"], Counter(a["status"] for a in answers))
-    for engine in engines:
-        texts = [a["text"] for a in answers if a["engine"] == engine and a["status"] == "answered"]
-        rows.append([name, brand, engine, sum(brand in text for text in texts), len(texts)])
-with (folder / "clients.csv").open("w", newline="", encoding="utf-8-sig") as f:
-    csv.writer(f).writerows([["客户", "品牌", "平台", "字面提及次数", "有回答条数"], *rows])
+hit, total = Counter(), Counter()
+with open(f"{FOLDER}/answers.csv", encoding="utf-8-sig") as f:
+    for row in csv.DictReader(f):
+        if row["status"] == "answered":
+            key = row["client"], row["engine"]
+            total[key] += 1
+            hit[key] += BRANDS[row["client"]] in row["text"]
+for key in total:
+    print(*key, f"{hit[key]}/{total[key]}")
 ```
 
-保留整个目录。中断后原样运行，已有任务只查结果。若发送后没收到编号，脚本会停，先按保存的请求标识核对账单和任务，确认前不要删文件或换目录。下一轮另设目录名、重新授权。`clients.csv` 只数原文含品牌名的次数，不能据此判断推荐。按户分别取 `charged` 记账，只把该户的数据交给该户。
-
-### 历史对照
-
-以下是 2026-12-23 的另一批，花费取自当次接口返回，最终结算以账单为准。两户各两题，合计 `$0.2534`，超过新账户试用额度。
+上面那批跑出来是：
 
 ```text
-客户A 12 条回答，没采到 0 条，花费 $0.1267
-客户B 11 条回答，没采到 0 条，花费 $0.1267
-客户A 石头 doubao.web_signed_out 2/2
-客户A 石头 qwen.web 2/2
-客户A 石头 baidu.ai_search 2/2
-客户A 石头 deepseek.api 1/2
-客户A 石头 yuanbao.web 1/2
-客户A 石头 kimi.web 1/2
-客户B 纷享销客 doubao.web_signed_out 2/2
-客户B 纷享销客 qwen.web 2/2
-客户B 纷享销客 deepseek.api 1/2
-客户B 纷享销客 yuanbao.web 2/2
-客户B 纷享销客 kimi.web 2/2
-客户B 纷享销客 baidu.ai_search 1/1
+甲 deepseek.web 0/2
+甲 doubao.web 1/2
+乙 deepseek.web 0/1
+乙 doubao.web 1/1
 ```
 
-客户B 有 1 条是百度 AI 搜索那次没出现 AI 回答，记成 `no_answer`，单独看，不算成“没点名”。这种有结果的提问照常计费，没采到的才不收。
+每题只问一次，这几个数只说明这几条回答里有没有。要按周看涨跌，每题多问几次，加 `--samples 3`。
 
-## 为什么一个客户一个任务
+## 下周再来一遍，看变了什么
 
-单任务 1～100 题，端号不重复，每题每端采 1～100 次，题数 × 端数 × 次数 ≤ 500。纯文本题不能重复。SDK 不会自动拆单。先让端数 × 次数不超过 500，再按 `min(100, 500 // (端数 * 次数))` 分题。100 题 × 3 端 × 3 次要拆成 55 题和 45 题。试用还受余额、单条 `$0.03` 和同时未结 100 条限制。
+```bash
+askcrawl again 上次的文件夹
+```
+
+同样的题、平台和次数再问一遍，然后和上次比：哪道题换了推荐对象，两期各引了哪几页，每个名字被提到的比例变没变。样本不够的会写明说不准，不当成变化。不写 `--max-spend` 就沿用上次的上限。
+
+想让平台按时自己跑，用 `create_monitor` 建监测任务，另设问题、平台、频率和月上限。它会自动花费余额，建之前先看好月上限。
 
 ## 每条回答多少钱
 
@@ -154,14 +129,12 @@ with (folder / "clients.csv").open("w", newline="", encoding="utf-8-sig") as f:
 
 给客户的表应写计划 5 条，拿到正文 4 条，提到甲 3 条，有条件优先 1 条，无条件首选 0 条。网址状态能判定的 3 条里用了 2 条。以拿到的 4 条正文为分母，未知的那条若未引用，比例为 2/4，若引用则为 3/4。这个范围与抽样误差分开列。
 
-再交两张工作表。一张按客户列出每单任务号、最高费用、最后扣费和补采报价。另一张把采集失败、未出回答、拒答、引用未知和缺图分别列出。拿一张表打乱顺序、重复导入、再混进另一家客户的同题，原客户的数应保持不变。
+让助手做交付前检查时，可以说“按客户、周期、原题、入口、地区和轮次核账，补采覆盖原缺口，别把补采当作新一期。把跟上一期条件不同的行另外交给我”。
 
-让助手做交付前检查时，可以说“按客户、周期、原题号、入口、档位、地区和轮次核账，补采覆盖原缺口，别把补采当作新一期。把跟上一期条件不同的行另外交给我”。
+## 写进自己的程序
+
+Python 用 `client.batch("题.csv", ["doubao.app", "deepseek.app"], samples=3, max_spend=20)`，Node.js 同名。返回回答、缺漏、每户花费和下一步命令。直接调接口时，每单最多 100 题、500 条回答，自己拆单：[接口文档](https://www.askcrawl.com/zh/docs/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-monitor-many-clients)。
 
 2026-12-28 核过六端[基础档价格](https://www.askcrawl.com/zh/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-monitor-many-clients)。
-
-## 定时跑
-
-需要定期采集时，用 `create_monitor` 另设问题、平台、频率和月上限。它会自动花费余额，须另行确认。
 
 相关：[数竞品被推荐几次](count-competitor-recommendations.md) · [给客户核对原答](verify-ai-answers.md) · [自己抓还是买接口](build-or-buy.md)

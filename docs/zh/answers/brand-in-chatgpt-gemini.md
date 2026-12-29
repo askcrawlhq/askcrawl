@@ -6,7 +6,7 @@
 
 AskCrawl 在 2026 年 11 月 29 日留存的一条 Gemini 网页回答，问的是 200 美元以内的降噪耳机。正文里字符串 Sony 出现 8 次，Sennheiser 出现 6 次。计点名时两个品牌各得 1 条。首段同时给出两款，接着按偏好解释怎么选，不能用先后位置排出胜负。
 
-装好 `python3 -m pip install askcrawl==0.4.4`，从公开样例里数出字符串出现次数和提及回答数。代码只读和报价，不创建任务。演示里的 ChatGPT 问的是跑鞋，两个例子分开用。
+装好 `python3 -m pip install askcrawl`，从公开样例里数出字符串出现次数和提及回答数。代码只读和报价，不创建任务。演示里的 ChatGPT 问的是跑鞋，两个例子分开用。
 
 ```python
 import re

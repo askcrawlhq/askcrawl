@@ -1,24 +1,34 @@
-# AskCrawl API for collecting AI answers, sources and search queries
+# AskCrawl：拿到豆包、DeepSeek、ChatGPT 的真实回答和引用来源 · AI answers API
 
-AskCrawl 托管 API 返回 AI 回答原文和来源。先用 Python 读一条元宝 App 回答。
-Hosted AI answers API. Try a saved answer for free.
+客户问豆包、DeepSeek、元宝、千问、ChatGPT“哪家好”时，AI 推荐了谁，引用了哪几页，自己又搜了什么词？把题交给 AskCrawl，拿回各家网页和 App 上的原话、来源链接和检索词，JSON 或表格都行。一个 Key 问 46 个入口，按条付费，没有月费，没采到不收费。
 
-豆包、元宝、千问 App 基础版每条 `$0.0191`（约 ¥0.128）。没采到免费，拒答和无回答照常收费。新账户试用 `$0.20`（[每日限量，发完后在有额度时登录补发](https://www.askcrawl.com/zh/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme#topup)），单条含附加项不超过 `$0.03`。无月费，`$10` 起充，充值余额不过期。
+Ask ChatGPT, Perplexity, Gemini, Google AI, Doubao and DeepSeek on their own websites and apps. Get the answers, sources and searches back as JSON or CSV, paid per answer.
 
-`python3 -m pip install askcrawl==0.4.4`，在 Python 里运行
+**先看一条，不用注册，不花钱：**
 
-```python
-from askcrawl import AskCrawl, DEMO_KEY
-
-client = AskCrawl(api_key=DEMO_KEY)
-run = client.ask_many("500元以内的降噪耳机哪款值得买？", "yuanbao.app",
-                      max_price="0.0191", idempotency_key="demo-headphones")
-print(next(a["text"] for a in run if a["engine"] == "yuanbao.app"))
+```bash
+pip install askcrawl
+askcrawl ask "500元以内的降噪耳机哪款值得买？" --engine yuanbao.app
 ```
 
-演示免注册、免费。固定样例开头是“500元内优先看**真无线入耳式**”。换题也只返回样例。
+打出来的是元宝 App 的一条真实回答，开头是“500元内优先看**真无线入耳式**”，后面跟着它列的来源。没填 Key 时只读公开样例，换题也是这一条。
 
-手写例子，对照 `judgment.recommendation` 和原句。
+**问自己的题，一张表一次跑完：**
+
+```bash
+export ASKCRAWL_API_KEY="你的 Key"
+askcrawl batch 题.csv --engines doubao.app,deepseek.app --samples 3
+```
+
+题写在 `题` 那一列，给几个客户跑就加一列 `客户`。先免费报价，加上 `--max-spend` 才开始采，可能超过这个数就一单都不提交。断了再运行同一条命令，接着跑，不重复收费。跑完是一个文件夹：回答、来源、检索词、没采到的、每个客户花了多少，各一张表。下周 `askcrawl again 文件夹` 原样再来一遍，告诉你哪道题换了推荐对象、引用的网页有什么变化。[20 个客户怎么跑](docs/zh/answers/monitor-many-clients.md)
+
+[建 Key](https://www.askcrawl.com/zh/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme)，新账户送 `$0.20` 试用（[每日限量，发完后在有额度时登录补发](https://www.askcrawl.com/zh/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme#topup)），单条含附加项不超过 `$0.03` 的都能用。豆包、元宝、千问 App 基础版每条 `$0.0191`（约 ¥0.128），`$10` 起充，充值余额不过期。拒答和没出现 AI 回答的照常收费。
+
+[按字段选入口](docs/zh/reference/README.md) · [中文问答](docs/zh/answers/README.md) · [Find by field](docs/en/reference/README.md) · [Questions](docs/en/answers/README.md) · [CSV](docs/fields.csv)
+
+## 拿到以后怎么读
+
+**提到不等于推荐。** 手写例子，对照 `judgment.recommendation` 和原句：
 
 | 原句 | 判断 |
 |---|---|
@@ -28,17 +38,15 @@ print(next(a["text"] for a in run if a["engine"] == "yuanbao.app"))
 
 自带 Key 的任务用 `run.judgments(["甲牌"])`。默认会把题目和回答交给模型判断。不想交给模型就用 `run.judgments(["甲牌"], judge=False)`，只查提及。`unclear` 或没有判断时，回到原句核对。
 
-[按字段选入口](docs/zh/reference/README.md) · [中文问答](docs/zh/answers/README.md) · [Find by field](docs/en/reference/README.md) · [Questions](docs/en/answers/README.md) · [CSV](docs/fields.csv)
-
-来源 `cited: true` 才算明确引用，`false` 只列出处，`null` 或缺失表示未知。比如 `{"cited":null}` 不能算作没引用。
-
-每单 1～100 题，每题在每个端问 1～100 次。题数 × 不重复的端数 × 次数 ≤ 500。SDK 不代拆。先免费报价，核对总额，同意后用相同输入和报价上限提交。只补采失败项。试用账户同时未结最多 100 条。
+**列出不等于引用。** 来源 `cited: true` 才算明确引用，`false` 只列出处，`null` 或缺失表示平台没说。比如 `{"cited":null}` 不能算作没引用。
 
 元宝 App 可附官方分享长图和平台分享链接，DeepSeek App 可附官方分享页截图和链接。截到才另收 `$0.0191`，只加图时每条最高分别为 `$0.0382` 和 `$0.0412`，都超出试用单条上限，需先充值。具体选项看各端说明。
 
 **豆包 App 截图多少钱？** 每条另加 `$0.0191`，截到才收。加图后最高 `$0.0382`，需先充值。支持 `screenshot_if_mentioned` 的端可指定只在提及品牌时截图。先查档位和条件。
 
-**能按客户分账吗？** 每户单独提交，按 `charged` 分账。[多户报价与中断恢复](docs/zh/answers/monitor-many-clients.md)
+**能按客户分账吗？** 能。题表里加一列 `客户`，每单只装一个客户的题，`costs.csv` 列出每户花了多少。[多个客户怎么采](docs/zh/answers/monitor-many-clients.md)
+
+**直接调接口有什么限制？** 每单 1～100 题，每题在每个端问 1～100 次，题数 × 不重复的端数 × 次数 ≤ 500。命令行和 `client.batch` 会自动分单。试用账户同时未结最多 100 条。
 
 **发稿后怎么核对？** 按原题复查，先看正文和引用标记，再查来源网址。公众号文章同时给原标题，按标题匹配时再核同名和转载。校验值只供比对留存文件。
 
@@ -50,7 +58,7 @@ print(next(a["text"] for a in run if a["engine"] == "yuanbao.app"))
 
 | 想做的事 | 看哪页 | 大约花多少 |
 |---|---|---|
-| 批量采豆包未登录网页 | [180 题怎样拆单、报价](docs/zh/answers/doubao-web-batch.md) | 540 条分两单，`$3.375`，需充值 |
+| 批量采豆包未登录网页 | [180 道题一条命令跑完](docs/zh/answers/doubao-web-batch.md) | 540 条，`$3.375`，需充值 |
 | 比较豆包 App 和网页的推荐 | [按同题六条原文复算](docs/zh/answers/doubao-app-vs-web.md) | 读公开数据免费 |
 | 读夸克搜索和对话的来源 | [哪些是真正的引用](docs/zh/answers/quark-ai-search.md) | 每条 `$0.0191` |
 | 选千问的检索词、引用、分省或商品卡 | [三个入口怎么选](docs/zh/answers/qwen-answers.md) | 文字每条 `$0.00625` 起 |
@@ -95,7 +103,7 @@ Compare [tier-specific fields](docs/en/reference/README.md), then check the pric
 ## Try it without an account / 不注册先试
 
 ```bash
-python3 -m pip install askcrawl==0.4.4
+pip install askcrawl
 ASKCRAWL_API_KEY=ac_DEMO-public-samples-no-charge askcrawl ask "Which running shoes are best for flat feet?" --engine chatgpt.web
 ```
 
