@@ -22,6 +22,15 @@ askcrawl batch 题.csv --engines doubao.app,deepseek.app --samples 3
 
 题写在 `题` 那一列，给几个客户跑就加一列 `客户`。先免费报价，加上 `--max-spend` 才开始采，可能超过这个数就一单都不提交。断了再运行同一条命令，接着跑，不重复收费。跑完是一个文件夹：回答、来源、检索词、没采到的、每个客户花了多少，各一张表。下周 `askcrawl again 文件夹` 原样再来一遍，告诉你哪道题换了推荐对象、引用的网页有什么变化。[20 个客户怎么跑](docs/zh/answers/monitor-many-clients.md)
 
+**按省份采集，附上截图（0.5.1 起）**
+
+```bash
+askcrawl batch 题.csv --engines deepseek.web --region 广东 --screenshot
+askcrawl ask "广东有哪些适合周末徒步的地方？" --engine deepseek.web --region 广东 --screenshot --quote
+```
+
+两条都只报价，总价已含截图，另列截图上限。续跑和 `again` 沿用上次的设置。`answers.csv` 里能看截图链接（15 分钟内有效）、分享链接和实际地区。
+
 [建 Key](https://www.askcrawl.com/zh/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme)，新账户送 `$0.20` 试用（[每日限量，发完后在有额度时登录补发](https://www.askcrawl.com/zh/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme#topup)），单条含附加项不超过 `$0.03` 的都能用。豆包、元宝、千问 App 基础版每条 `$0.0191`（约 ¥0.128），`$10` 起充，充值余额不过期。拒答和没出现 AI 回答的照常收费。
 
 [按字段选入口](docs/zh/reference/README.md) · [中文问答](docs/zh/answers/README.md) · [Find by field](docs/en/reference/README.md) · [Questions](docs/en/answers/README.md) · [CSV](docs/fields.csv)
