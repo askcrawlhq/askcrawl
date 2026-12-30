@@ -57,7 +57,7 @@ Only `cited: true` counts as an explicit citation. `false` means listed only. Nu
 - `$0.2113` per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
 - New accounts get `$0.20` in trial credit. Up to 100 answers can be outstanding at once. The limit per answer, including add-ons, is `$0.03`. The basic price exceeds this limit. Top up before asking your own questions.
 - Failed collections are free. Returned refusals and no-answer results are billed at the selected tier.
-- How long it takes: half within about 9 min, 90% within about 43 min (8 runs on 2026-12-22).
+- How long it takes: half within 57 s; supports completion webhooks (8 runs on 2026-12-22).
 
 ## Options
 

@@ -67,7 +67,7 @@ This engine lists sources. Keep usage unknown when counting citations.
 - `$0.0221` per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
 - New accounts get `$0.20` in trial credit. Up to 100 answers can be outstanding at once. The limit per answer, including add-ons, is `$0.03`. Across jobs this covers 9 basic answers without add-ons.
 - Failed collections are free. Returned refusals and no-answer results are billed at the selected tier.
-- How long it takes: half within 72 s, 90% within about 29 min.
+- How long it takes: half within 72 s; supports completion webhooks.
 
 ## Options
 

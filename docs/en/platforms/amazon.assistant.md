@@ -48,7 +48,7 @@ AI-generated answers, kept as captured. AskCrawl has not fact-checked them. A re
 - `$0.0113` per answer on the basic tier. A quote is free, and `max_price` caps the whole run.
 - New accounts get `$0.20` in trial credit. Up to 100 answers can be outstanding at once. The limit per answer, including add-ons, is `$0.03`. Across jobs this covers 17 basic answers without add-ons.
 - Failed collections are free. Returned refusals and no-answer results are billed at the selected tier.
-- How long it takes: half within about 5 min, 90% within about 32 min.
+- How long it takes: half within about 5 min; supports completion webhooks.
 
 ## Options
 

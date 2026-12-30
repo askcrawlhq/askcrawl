@@ -22,6 +22,10 @@ askcrawl batch 题.csv --engines doubao.app,deepseek.app --samples 3
 
 题写在 `题` 那一列，给几个客户跑就加一列 `客户`。先免费报价，加上 `--max-spend` 才开始采，可能超过这个数就一单都不提交。断了再运行同一条命令，接着跑，不重复收费。跑完是一个文件夹：回答、来源、检索词、没采到的、每个客户花了多少，各一张表。下周 `askcrawl again 文件夹` 原样再来一遍，告诉你哪道题换了推荐对象、引用的网页有什么变化。[20 个客户怎么跑](docs/zh/answers/monitor-many-clients.md)
 
+**想知道 AI 列出的抖音、公众号、小红书原帖是谁发的？（0.6.0 起）**
+
+`askcrawl sources 结果文件夹` 按原帖去重，免费列出每个站能查多少条、多少钱。手里只有网址时，把它们存成一列名为 `url` 的表，运行 `askcrawl sources links.csv`。加 `--max-spend` 和整批美元上限后才会查。结果表每行一帖，能核对作者、发布时间、赞和评论。保留进度文件，断了再跑同一条命令。[看豆包列出的视频，贴链接算费用](https://www.askcrawl.com/zh/tools/doubao-cited-videos/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme)
+
 **按省份采集，附上截图（0.5.1 起）**
 
 ```bash
