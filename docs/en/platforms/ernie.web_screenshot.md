@@ -1,6 +1,6 @@
-# ERNIE (Wenxin) Web (with screenshots) answers API (`ernie.web_screenshot`)
+# ERNIE (Wenxin) Web answers API (`ernie.web_screenshot`)
 
-AskCrawl asks your question on ERNIE (Wenxin) Web (with screenshots) and returns the full answer text and product cards as JSON. Source list only, usage unknown · for search queries, [choose another engine](../reference/README.md#sources-and-search-queries) · optional screenshot. Basic: `$0.0191` per answer, `$19.10` per 1,000, no monthly fee. Answers that are not collected are free.
+AskCrawl asks your question on ERNIE (Wenxin) Web and returns the full answer text and product cards as JSON. Source list only, usage unknown · for search queries, [choose another engine](../reference/README.md#sources-and-search-queries) · optional screenshot. Basic: `$0.0191` per answer, `$19.10` per 1,000, no monthly fee. Answers that are not collected are free.
 
 ## Read a free saved answer
 
@@ -84,7 +84,6 @@ This engine lists sources. Keep usage unknown when counting citations.
 
 ## Same company, other surfaces
 
-- [ERNIE (Wenxin) Web](ernie.web.md): website, `$0.0021` per answer.
 - [Baidu AI Search](baidu.ai_search.md): website, `$0.00625` per answer.
 - [ERNIE (Wenxin) App](ernie.app.md): mobile app, `$0.0221` per answer.
 

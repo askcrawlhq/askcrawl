@@ -68,7 +68,6 @@ This engine lists sources. Keep usage unknown when counting citations.
 
 ## Same company, other surfaces
 
-- [Xiaohongshu Diandian](xiaohongshu.diandian.md): platform, `$0.1057` per answer.
 - [Xiaohongshu Diandian App](xiaohongshu.diandian_app.md): mobile app, `$0.2113` per answer.
 
 Keep results from different surfaces separate.

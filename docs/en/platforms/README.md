@@ -17,7 +17,6 @@ AskCrawl asks your question on these websites, mobile apps and official APIs and
 | [Google AI Overviews](google.ai_overview.md) | `google.ai_overview` | website | list |  |  | `$0.0016` |
 | [Google AI Mode](google.ai_mode.md) | `google.ai_mode` | website | flags |  | ✓ | `$0.0031` |
 | [Bing Copilot Search](bing.copilot_search.md) | `bing.copilot_search` | website | list |  |  | `$0.0013` |
-| [Naver AI Briefing](naver.ai_briefing.md) | `naver.ai_briefing` | website | list |  |  | `$0.0021` |
 | [Naver AI Tab](naver.ai_tab.md) | `naver.ai_tab` | website | flags |  |  | `$0.0021` |
 | [Amazon Rufus / Alexa for Shopping](amazon.assistant.md) | `amazon.assistant` | website |  |  | ✓ | `$0.0113` |
 | [DeepSeek API](deepseek.api.md) | `deepseek.api` | official API | flags | ✓ |  | `$0.0064` |
@@ -27,8 +26,7 @@ AskCrawl asks your question on these websites, mobile apps and official APIs and
 | [Tencent Yuanbao Web](yuanbao.web.md) | `yuanbao.web` | website | flags |  | ✓ | `$0.0191` |
 | [Qwen Web](qwen.web.md) | `qwen.web` | website | list | ✓ |  | `$0.00625` |
 | [Qwen Web (with screenshots)](qwen.web_screenshot.md) | `qwen.web_screenshot` | website | flags | ✓ |  | `$0.0191` |
-| [ERNIE (Wenxin) Web](ernie.web.md) | `ernie.web` | website | list |  |  | `$0.0021` |
-| [ERNIE (Wenxin) Web (with screenshots)](ernie.web_screenshot.md) | `ernie.web_screenshot` | website | list |  | ✓ | `$0.0191` |
+| [ERNIE (Wenxin) Web](ernie.web_screenshot.md) | `ernie.web_screenshot` | website | list |  | ✓ | `$0.0191` |
 | [Kimi Web](kimi.web.md) | `kimi.web` | website | flags | ✓ |  | `$0.0191` |
 | [Zhipu GLM website](zhipu.web.md) | `zhipu.web` | website | flags | ✓ |  | `$0.0634` |
 | [Metaso website](metaso.web.md) | `metaso.web` | website | flags | ✓ |  | `$0.0634` |
@@ -40,7 +38,6 @@ AskCrawl asks your question on these websites, mobile apps and official APIs and
 | [Quark Chat](quark.chat.md) | `quark.chat` | website | list | ✓ |  | `$0.0191` |
 | [Weibo AI Search](weibo.ai_search.md) | `weibo.ai_search` | website | flags |  |  | `$0.0191` |
 | [Douyin AI Search](douyin.ai_search.md) | `douyin.ai_search` | website |  | thinking |  | `$0.0253` |
-| [Xiaohongshu Diandian](xiaohongshu.diandian.md) | `xiaohongshu.diandian` | platform | list |  |  | `$0.1057` |
 | [Xiaohongshu Diandian Web](xiaohongshu.diandian_web.md) | `xiaohongshu.diandian_web` | website | list |  |  | `$0.2113` |
 | [Zhihu Zhida](zhihu.zhida.md) | `zhihu.zhida` | platform | flags |  |  | `$0.00765` |
 | [Doubao App](doubao.app.md) | `doubao.app` | mobile app | flags | ✓ | ✓ | `$0.0191` |

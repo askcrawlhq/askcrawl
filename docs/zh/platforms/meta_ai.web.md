@@ -1,6 +1,6 @@
 # Meta AI 网页回答采集接口（`meta_ai.web`）
 
-用 AskCrawl 在 Meta AI 网页里提问：返回回答原文、商品卡（JSON）。可区分引用和仅列出，可取检索词，完整版可选截图。基础版每条 `$0.00375`（约 ¥0.025），每千条 `$3.75`，没有月费，没采到不收费。
+用 AskCrawl 在 Meta AI 网页里提问：返回回答原文、商品卡（JSON）。可区分引用和仅列出，可取检索词，要留图请[选可截图的入口](../reference/README.md#截图和平台分享)。基础版每条 `$0.00375`（约 ¥0.025），每千条 `$3.75`，没有月费，没采到不收费。
 
 ## 免费读取固定样例
 
@@ -65,19 +65,17 @@ print([c.get("cited") for c in answer["citations"] or []])
 
 ## 价格和时间
 
-- 基础版每条 `$0.00375`（约 ¥0.025），完整版每条 `$0.00375`（约 ¥0.025），字段组合见[按字段查](../reference/README.md)。按条付费，提交前免费报价，`max_price` 是整次的上限。
+- 基础版每条 `$0.00375`（约 ¥0.025）。按条付费，提交前免费报价，`max_price` 是整次的上限。
 - 新账户送 `$0.20`，同时未结最多 100 条，单条含附加项最多 `$0.03`。只用基础版、不加选项，分批可问 53 条。
 - 采集失败免费。返回拒答或无回答状态时按所选档计费。
 - 多久出结果：一半在 28 秒内，九成在 39 秒内。
 
 ## 能选什么
 
-- **地区**：basic 固定国家 US / full 可选国家 `country` 可选州。按 `conditions.actual` 核对，未知留空。
-- **截图**：仅完整版（`tier="full"`），用 `screenshot=True` 请求截图。截到才另收 `$0.0005`。仅加图时每条最高 `$0.00425`。
+- **地区**：basic 固定国家 US。按 `conditions.actual` 核对，未知留空。
 
 ## 适合做什么
 
 - 对照检索词和回答原文，找出品牌对应的 Instagram 账号
-- 用完整版核对推荐门店
 
 [平台目录](README.md) · [按字段查](../reference/README.md) · [按问题找做法](../answers/README.md) · [官网参数与价格](https://www.askcrawl.com/zh/engines/meta-ai-web/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-meta_ai.web) · 2026-12-28 · [English](../../en/platforms/meta_ai.web.md)

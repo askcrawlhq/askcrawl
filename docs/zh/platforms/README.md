@@ -17,7 +17,6 @@ AskCrawl 能在这些 AI 的网页、手机 App 和官方接口里提问，拿�
 | [Google AI 概览](google.ai_overview.md) | `google.ai_overview` | 网页 | 清单 |  |  | `$0.0016`（约 ¥0.011） |
 | [Google AI Mode](google.ai_mode.md) | `google.ai_mode` | 网页 | 标记 |  | ✓ | `$0.0031`（约 ¥0.021） |
 | [Bing Copilot 搜索](bing.copilot_search.md) | `bing.copilot_search` | 网页 | 清单 |  |  | `$0.0013`（约 ¥0.009） |
-| [Naver AI 概览](naver.ai_briefing.md) | `naver.ai_briefing` | 网页 | 清单 |  |  | `$0.0021`（约 ¥0.014） |
 | [Naver AI Tab](naver.ai_tab.md) | `naver.ai_tab` | 网页 | 标记 |  |  | `$0.0021`（约 ¥0.014） |
 | [Amazon 购物助手](amazon.assistant.md) | `amazon.assistant` | 网页 |  |  | ✓ | `$0.0113`（约 ¥0.076） |
 | [DeepSeek 官方接口](deepseek.api.md) | `deepseek.api` | 官方接口 | 标记 | ✓ |  | `$0.0064`（约 ¥0.043） |
@@ -27,8 +26,7 @@ AskCrawl 能在这些 AI 的网页、手机 App 和官方接口里提问，拿�
 | [元宝网页](yuanbao.web.md) | `yuanbao.web` | 网页 | 标记 |  | ✓ | `$0.0191`（约 ¥0.128） |
 | [千问网页](qwen.web.md) | `qwen.web` | 网页 | 清单 | ✓ |  | `$0.00625`（约 ¥0.042） |
 | [千问网页（可截图）](qwen.web_screenshot.md) | `qwen.web_screenshot` | 网页 | 标记 | ✓ |  | `$0.0191`（约 ¥0.128） |
-| [文心网页](ernie.web.md) | `ernie.web` | 网页 | 清单 |  |  | `$0.0021`（约 ¥0.014） |
-| [文心网页（可截图）](ernie.web_screenshot.md) | `ernie.web_screenshot` | 网页 | 清单 |  | ✓ | `$0.0191`（约 ¥0.128） |
+| [文心网页](ernie.web_screenshot.md) | `ernie.web_screenshot` | 网页 | 清单 |  | ✓ | `$0.0191`（约 ¥0.128） |
 | [Kimi 网页](kimi.web.md) | `kimi.web` | 网页 | 标记 | ✓ |  | `$0.0191`（约 ¥0.128） |
 | [智谱网页](zhipu.web.md) | `zhipu.web` | 网页 | 标记 | ✓ |  | `$0.0634`（约 ¥0.425） |
 | [秘塔网页](metaso.web.md) | `metaso.web` | 网页 | 标记 | ✓ |  | `$0.0634`（约 ¥0.425） |
@@ -40,7 +38,6 @@ AskCrawl 能在这些 AI 的网页、手机 App 和官方接口里提问，拿�
 | [夸克对话网页](quark.chat.md) | `quark.chat` | 网页 | 清单 | ✓ |  | `$0.0191`（约 ¥0.128） |
 | [微博智搜](weibo.ai_search.md) | `weibo.ai_search` | 网页 | 标记 |  |  | `$0.0191`（约 ¥0.128） |
 | [抖音 AI 搜](douyin.ai_search.md) | `douyin.ai_search` | 网页 |  | 需思考 |  | `$0.0253`（约 ¥0.170） |
-| [小红书点点](xiaohongshu.diandian.md) | `xiaohongshu.diandian` | 平台内 | 清单 |  |  | `$0.1057`（约 ¥0.708） |
 | [小红书点点（网页）](xiaohongshu.diandian_web.md) | `xiaohongshu.diandian_web` | 网页 | 清单 |  |  | `$0.2113`（约 ¥1.4） |
 | [知乎直答](zhihu.zhida.md) | `zhihu.zhida` | 平台内 | 标记 |  |  | `$0.00765`（约 ¥0.051） |
 | [豆包 App](doubao.app.md) | `doubao.app` | 手机 App | 标记 | ✓ | ✓ | `$0.0191`（约 ¥0.128） |

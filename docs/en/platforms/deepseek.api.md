@@ -68,6 +68,7 @@ Only `cited: true` counts as an explicit citation. `false` means listed only. Nu
 ## Options
 
 - **Location**: basic city hint to the model only. Check `conditions.actual`. Leave unknown values blank.
+- **Thinking mode**: `thinking=True`, `$0.0191` extra when it was used.
 
 ## Good for
 

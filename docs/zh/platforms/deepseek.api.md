@@ -68,6 +68,7 @@ print([c.get("cited") for c in answer["citations"] or []])
 ## 能选什么
 
 - **地区**：basic 给模型城市提示，非实际定位。按 `conditions.actual` 核对，未知留空。
+- **深度思考**：`thinking=True`，用上了才加 `$0.0191`。
 
 ## 适合做什么
 

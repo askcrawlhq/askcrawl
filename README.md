@@ -1,8 +1,10 @@
-# AskCrawl：拿到豆包、DeepSeek、ChatGPT 的真实回答和引用来源 · AI answers API
+# AskCrawl — China & global AI visibility API
 
-客户问豆包、DeepSeek、元宝、千问、ChatGPT“哪家好”时，AI 推荐了谁，引用了哪几页，自己又搜了什么词？AskCrawl 是托管 API：把题交给它，拿回各家网页和 App 上的原话、来源链接和检索词，JSON 或表格都行。不用准备账号和手机，平台改版由我们跟着改。一个 Key 通用，按条付费，没有月费，没采到不收费。
+Measure what Doubao, DeepSeek, Tencent Yuanbao, Qwen and RedNote Diandian show consumers. Compare app answers with ChatGPT, Perplexity, Gemini and Google AI on the web.
 
-Ask ChatGPT, Perplexity, Gemini, Google AI, Doubao and DeepSeek on their own websites and apps. Get the answers, sources and searches back as JSON or CSV, paid per answer.
+用 AskCrawl 托管 API 批量取网页和 App 真实回答、引用来源和检索词。按条付费，没采到不收费，拒答和无回答照常计费。
+
+AskCrawl 实测 30 题，豆包 App 列出的网址仅 0.5% 也见于方舟联网接口。 [HTTP & evidence](#http-and-evidence)
 
 **先看一条，不用注册，不花钱：**
 
@@ -22,11 +24,47 @@ askcrawl batch 题.csv --engines doubao.app,deepseek.app --samples 3
 
 题写在 `题` 那一列，给几个客户跑就加一列 `客户`。先免费报价，加上 `--max-spend` 才开始采，可能超过这个数就一单都不提交。断了再运行同一条命令，接着跑，不重复收费。跑完是一个文件夹：回答、来源、检索词、没采到的、每个客户花了多少，各一张表。下周 `askcrawl again 文件夹` 原样再来一遍，告诉你哪道题换了推荐对象、引用的网页有什么变化。[20 个客户怎么跑](docs/zh/answers/monitor-many-clients.md)
 
-**想知道 AI 列出的抖音、公众号、小红书原帖是谁发的？（0.6.0 起）**
+## HTTP and evidence
 
-`askcrawl sources 结果文件夹` 按原帖去重，免费列出每个站能查多少条、多少钱。手里只有网址时，把它们存成一列名为 `url` 的表，运行 `askcrawl sources links.csv`。加 `--max-spend` 和整批美元上限后才会查。结果表每行一帖，能核对作者、发布时间、赞和评论。保留进度文件，断了再跑同一条命令。[看豆包列出的视频，贴链接算费用](https://www.askcrawl.com/zh/tools/doubao-cited-videos/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme)
+[AskCrawl compared 30 prompts on December 23, 2026](https://www.askcrawl.com/research/doubao-app-vs-ark-api/?ref=gh-askcrawl&utm_source=github-docs&utm_content=ark). Across the 29 prompts with app URLs, Ark web search also listed 0.5% of them on average. Keep apps, websites and official APIs separate in reports.
 
-**按省份采集，附上截图（0.5.1 起）**
+This Python 3 example reads a free saved Yuanbao answer. The demo job may already be complete. For live collection, read `key` from `ASKCRAWL_API_KEY` and change the request ID for each new job. Reuse it after a timeout. The SDK’s `max_price` becomes the HTTP `X-Max-Price` header. One live question here costs at most `$0.0191`.
+
+```py
+import json, time, urllib.request as http
+
+base = "https://api.askcrawl.com/v1"
+key = "ac_DEMO-public-samples-no-charge"
+max_price = "0.0191"
+payload = {"prompts": ["500元以内的降噪耳机哪款值得买？"], "engines": ["yuanbao.app"], "samples": 1}
+
+def call(path, body=None):
+    headers = {"Authorization": "Bearer " + key}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+        headers["Idempotency-Key"] = "askcrawl-yuanbao-run-1"
+        headers["X-Max-Price"] = max_price
+    req = http.Request(base + path, body, headers)
+    with http.urlopen(req, timeout=30) as response:
+        return json.load(response)["data"]
+
+job = call("/answers", json.dumps(payload).encode())["item"]
+print(job["id"])
+while job["counts"]["pending"]:
+    time.sleep(job.get("retry_after_seconds") or 15)
+    job = call("/jobs/" + job["id"])["item"]
+for answer in call("/answers?limit=100&job_id=" + job["id"])["items"]:
+    if answer["engine"] == "yuanbao.app":
+        print(answer["status"], answer["text"], answer["citations"])
+```
+
+For a live answer, call `GET /v1/answers/{id}/evidence`. Check the **SHA-256** of the file from `raw_url` against `sha256`. Request `screenshot: true` only on supported surfaces and re-quote first. A captured Yuanbao share image adds `$0.0191`. Keep `screenshot_url` and the platform’s `share_url` separate. For larger result sets, follow `page.next_cursor` until empty.
+
+**想知道 AI 列出的抖音、公众号、小红书原帖是谁发的？**
+
+`askcrawl sources 结果文件夹` 按原帖去重，免费列出每个站能查多少条、多少钱。手里只有网址时，把它们存成一列名为 `url` 的表，运行 `askcrawl sources links.csv`。加 `--max-spend` 和整批美元上限后才会查。结果表每行一帖，能核对作者、发布时间、赞和评论。保留进度文件，断了再跑同一条命令。[看豆包列出的视频，贴链接算费用](https://www.askcrawl.com/zh/tools/doubao-cited-videos/?ref=gh-askcrawl&utm_source=github-docs&utm_content=readme)
+
+**按省份采集，附上截图**
 
 ```bash
 askcrawl batch 题.csv --engines deepseek.web --region 广东 --screenshot
@@ -35,7 +73,7 @@ askcrawl ask "广东有哪些适合周末徒步的地方？" --engine deepseek.w
 
 两条都只报价，总价已含截图，另列截图上限。续跑和 `again` 沿用上次的设置。`answers.csv` 里能看截图链接（15 分钟内有效）、分享链接和实际地区。
 
-[建 Key](https://www.askcrawl.com/zh/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme)，新账户送 `$0.20` 试用（[每日限量，发完后在有额度时登录补发](https://www.askcrawl.com/zh/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme#topup)），单条含附加项不超过 `$0.03` 的都能用。豆包、元宝、千问 App 基础版每条 `$0.0191`（约 ¥0.128），`$10` 起充，充值余额不过期。拒答和没出现 AI 回答的照常收费。
+[建 Key](https://www.askcrawl.com/zh/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=readme)，新账户送 `$0.20` 试用（[每日限量，发完后在有额度时登录补发](https://www.askcrawl.com/zh/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=readme#topup)），单条含附加项不超过 `$0.03` 的都能用。豆包、元宝、千问 App 基础版每条 `$0.0191`（约 ¥0.128），`$10` 起充，充值余额不过期。拒答和没出现 AI 回答的照常收费。
 
 [按字段选入口](docs/zh/reference/README.md) · [中文问答](docs/zh/answers/README.md) · [Find by field](docs/en/reference/README.md) · [Questions](docs/en/answers/README.md) · [CSV](docs/fields.csv)
 
@@ -94,7 +132,7 @@ askcrawl ask "广东有哪些适合周末徒步的地方？" --engine deepseek.w
 
 Google AI 概览的[基础档与完整版](docs/zh/platforms/google.ai_overview.md) · [英文批量示例](docs/en/answers/ai-overview-citations-at-scale.md)
 
-按[平台目录](docs/zh/platforms/README.md)选网页、App 或官方接口，再把对应的编号填进 `engines`。单价核对日期为 2026-12-28。
+按[平台目录](docs/zh/platforms/README.md)选网页、App 或官方接口，再把对应的编号填进 `engines`。价格以提交前的实时报价为准。
 
 ## English: what do you want to do?
 
@@ -109,9 +147,9 @@ Google AI 概览的[基础档与完整版](docs/zh/platforms/google.ai_overview.
 | Get Doubao, DeepSeek and Qwen answers from abroad | [Chinese AI websites and apps](docs/en/answers/doubao-deepseek-qwen-from-abroad.md) | Doubao (signed out) and Qwen websites `$0.00625` each, apps from `$0.0191` |
 | Keep the OpenAI SDK, change the address | [OpenAI-compatible endpoint](docs/en/answers/openai-compatible-real-answers.md) | from `$0.0018` each |
 
-For images, check the tier before requesting `screenshot=True`. The Yuanbao app returns its official share image and link. The DeepSeek app returns a screenshot of its official share page and the link. These two apps charge `$0.0191` per captured image. The image add-on is `$0.0005` on Gemini web and Google AI Mode (basic), and on ChatGPT web, Meta AI web and Bing Copilot Search (full). With no other add-ons, budget up to `$0.0382` for Yuanbao or `$0.0412` for DeepSeek. Both require paid credit. The minimum top-up is `$10`. Paid credit never expires. [Trial credit is subject to daily availability](https://www.askcrawl.com/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-readme#topup).
+For images, check the tier before requesting `screenshot=True`. The Yuanbao app returns its official share image and link. The DeepSeek app returns a screenshot of its official share page and the link. These two apps charge `$0.0191` per captured image. The image add-on is `$0.0005` on Gemini web and Google AI Mode (basic), and on ChatGPT web, Meta AI web and Bing Copilot Search (full). With no other add-ons, budget up to `$0.0382` for Yuanbao or `$0.0412` for DeepSeek. Both require paid credit. The minimum top-up is `$10`. Paid credit never expires. [Trial credit is subject to daily availability](https://www.askcrawl.com/pricing/?ref=gh-askcrawl&utm_source=github-docs&utm_content=readme#topup).
 
-Compare [tier-specific fields](docs/en/reference/README.md), then check the price (December 28, 2026) in the [platform list](docs/en/platforms/README.md)
+Compare [tier-specific fields](docs/en/reference/README.md), then check the current price in the [platform list](docs/en/platforms/README.md)
 
 ## Try it without an account / 不注册先试
 
@@ -120,18 +158,18 @@ pip install askcrawl
 ASKCRAWL_API_KEY=ac_DEMO-public-samples-no-charge askcrawl ask "Which running shoes are best for flat feet?" --engine chatgpt.web
 ```
 
-The public demo key above reads a saved answer. Create a key in the [console](https://www.askcrawl.com/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-readme) to ask your own questions. New accounts get free credit. 上面的公开演示 Key 只读样例，在[控制台](https://www.askcrawl.com/zh/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme)建 Key 就能问自己的题，新账户送试用额度。
+The public demo key above reads a saved answer. Create a key in the [console](https://www.askcrawl.com/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=readme) to ask your own questions. New accounts get free credit. 上面的公开演示 Key 只读样例，在[控制台](https://www.askcrawl.com/zh/console/keys/?ref=gh-askcrawl&utm_source=github-docs&utm_content=readme)建 Key 就能问自己的题，新账户送试用额度。
 
 ## 价格怎么算
 
 <!-- cost-zh:start -->
-- **一个 AskCrawl Key，一种返回格式。** 还可问百度 AI 搜索、夸克搜索、抖音 AI 搜、小红书点点、微信搜一搜 AI、知乎直答。
+- **一个 AskCrawl Key，一种返回格式。** 还可问百度 AI 搜索、夸克搜索、抖音 AI 搜、小红书点点（App）、微信搜一搜 AI、知乎直答。
 - **AskCrawl 按条付费，没有月费，没采到不收费。** 豆包网页每条约 ¥0.042 起，豆包 App、元宝 App、千问 App 约 ¥0.128，DeepSeek App 约 ¥0.148，ChatGPT 网页约 ¥0.012。新账户送 `$0.20`，约够 10 条豆包 App。提交前免费报价，可能超过你设的上限就不提交。
 - **付费分单（需充值）。** 20 个客户、每家 10 个问题，在豆包网页（未登录）、千问网页、百度 AI 搜索、DeepSeek 官方接口、元宝网页、Kimi 网页各问一次。每户一单 60 条，`$0.6335`。20 单共 1,200 条，约 `$12.67`（约 ¥85）。逐户报价，核对总预算并确认后分单提交，结果可合成一张表。
 <!-- cost-zh:end -->
 
 ## More
 
-[Python client](https://github.com/askcrawlhq/askcrawl-python) ([PyPI](https://pypi.org/project/askcrawl/)) · [Node.js client](https://github.com/askcrawlhq/askcrawl-node) ([npm](https://www.npmjs.com/package/askcrawl)) · [MCP (`askcrawl-mcp`)](https://github.com/askcrawlhq/askcrawl-mcp) · [`seo` CLI provider / `seo` 命令行接入包](https://github.com/askcrawlhq/askcrawl-seo-provider) · [Examples](https://github.com/askcrawlhq/examples) · [Docs](https://www.askcrawl.com/docs/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-readme) · [中文文档](https://www.askcrawl.com/zh/docs/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-readme) · [MCP docs](https://www.askcrawl.com/docs/mcp/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-readme) · support@askcrawl.com
+[Python client](https://github.com/askcrawlhq/askcrawl-python) ([PyPI](https://pypi.org/project/askcrawl/)) · [Node.js client](https://github.com/askcrawlhq/askcrawl-node) ([npm](https://www.npmjs.com/package/askcrawl)) · [MCP (`askcrawl-mcp`)](https://github.com/askcrawlhq/askcrawl-mcp) · [`seo` CLI provider / `seo` 命令行接入包](https://github.com/askcrawlhq/askcrawl-seo-provider) · [Examples](https://github.com/askcrawlhq/examples) · [Docs](https://www.askcrawl.com/docs/?ref=gh-askcrawl&utm_source=github-docs&utm_content=readme) · [中文文档](https://www.askcrawl.com/zh/docs/?ref=gh-askcrawl&utm_source=github-docs&utm_content=readme) · [MCP docs](https://www.askcrawl.com/docs/mcp/?ref=gh-askcrawl&utm_source=github-docs&utm_content=readme) · support@askcrawl.com
 
 The examples in this repository use the [MIT license](LICENSE). Aurevant LLC operates AskCrawl independently of the AI platforms listed in the directory.

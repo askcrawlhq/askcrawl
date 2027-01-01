@@ -80,8 +80,7 @@ print([c.get("cited") for c in answer["citations"] or []])
 
 ## 同一家的其他入口
 
-- [文心网页](ernie.web.md)：网页，每条 `$0.0021`。
-- [文心网页（可截图）](ernie.web_screenshot.md)：网页，每条 `$0.0191`。
+- [文心网页](ernie.web_screenshot.md)：网页，每条 `$0.0191`。
 - [百度 AI 搜索](baidu.ai_search.md)：网页，每条 `$0.00625`。
 
 不同入口分开采、分开算。

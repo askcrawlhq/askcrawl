@@ -65,10 +65,4 @@ print([c.get("cited") for c in answer["citations"] or []])
 - 韩国市场
 - 完整版看 Naver 购物商品、折扣和配送
 
-## 同一家的其他入口
-
-- [Naver AI 概览](naver.ai_briefing.md)：网页，每条 `$0.0021`。
-
-不同入口分开采、分开算。
-
 [平台目录](README.md) · [按字段查](../reference/README.md) · [按问题找做法](../answers/README.md) · [官网参数与价格](https://www.askcrawl.com/zh/engines/naver-ai-tab/?ref=gh-askcrawl&utm_source=github-docs&utm_content=zh-naver.ai_tab) · 2026-12-28 · [English](../../en/platforms/naver.ai_tab.md)

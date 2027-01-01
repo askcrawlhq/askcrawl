@@ -62,7 +62,7 @@ Chinese customers ask in Chinese, so write the prompts that way and give `visibi
 | [Qwen website](../platforms/qwen.web.md) | `qwen.web` | `$0.00625` |
 | [Qwen app](../platforms/qwen.app.md) | `qwen.app` | `$0.0191` |
 | [Kimi website](../platforms/kimi.web.md) | `kimi.web` | `$0.0191` |
-| [ERNIE (Wenxin) website](../platforms/ernie.web.md) | `ernie.web` | `$0.0021` |
+| [ERNIE (Wenxin) website](../platforms/ernie.web_screenshot.md) | `ernie.web_screenshot` | `$0.0191` |
 | [Baidu AI Search](../platforms/baidu.ai_search.md) | `baidu.ai_search` | `$0.00625` |
 
 Doubao, DeepSeek, Yuanbao, Qwen, Kimi and ERNIE are available as mobile apps too. Request `screenshot=True` for an image. Check [share link availability](../reference/README.md#screenshots-and-platform-links) separately. Yuanbao provides its official share image. DeepSeek provides a screenshot of the official share page opened on the phone. On these six apps, each captured image adds `$0.0191`. With only this add-on, the maximum is `$0.0382` for Doubao or Yuanbao and `$0.0412` for DeepSeek. These exceed the `$0.03` trial limit per answer. Top up first. The minimum top-up is `$10`. Paid credit never expires.

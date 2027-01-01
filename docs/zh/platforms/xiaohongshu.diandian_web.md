@@ -68,7 +68,6 @@ print([c.get("cited") for c in answer["citations"] or []])
 
 ## 同一家的其他入口
 
-- [小红书点点](xiaohongshu.diandian.md)：平台内，每条 `$0.1057`。
 - [小红书点点（App）](xiaohongshu.diandian_app.md)：手机 App，每条 `$0.2113`。
 
 不同入口分开采、分开算。

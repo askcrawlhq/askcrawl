@@ -65,10 +65,4 @@ Only `cited: true` counts as an explicit citation. `false` means listed only. Nu
 - The Korean market
 - Full tier: see Naver Shopping products, discounts and delivery
 
-## Same company, other surfaces
-
-- [Naver AI Briefing](naver.ai_briefing.md): website, `$0.0021` per answer.
-
-Keep results from different surfaces separate.
-
 [All platforms](README.md) · [Find by field](../reference/README.md) · [Questions](../answers/README.md) · [Options and pricing](https://www.askcrawl.com/engines/naver-ai-tab/?ref=gh-askcrawl&utm_source=github-docs&utm_content=en-naver.ai_tab) · 2026-12-28 · [中文](../../zh/platforms/naver.ai_tab.md)

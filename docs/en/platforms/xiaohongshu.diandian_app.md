@@ -70,7 +70,6 @@ Only `cited: true` counts as an explicit citation. `false` means listed only. Nu
 
 ## Same company, other surfaces
 
-- [Xiaohongshu Diandian](xiaohongshu.diandian.md): platform, `$0.1057` per answer.
 - [Xiaohongshu Diandian Web](xiaohongshu.diandian_web.md): website, `$0.2113` per answer.
 
 Keep results from different surfaces separate.

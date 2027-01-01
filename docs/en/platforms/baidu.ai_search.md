@@ -69,8 +69,7 @@ Only `cited: true` counts as an explicit citation. `false` means listed only. Nu
 
 ## Same company, other surfaces
 
-- [ERNIE (Wenxin) Web](ernie.web.md): website, `$0.0021` per answer.
-- [ERNIE (Wenxin) Web (with screenshots)](ernie.web_screenshot.md): website, `$0.0191` per answer.
+- [ERNIE (Wenxin) Web](ernie.web_screenshot.md): website, `$0.0191` per answer.
 - [ERNIE (Wenxin) App](ernie.app.md): mobile app, `$0.0221` per answer.
 
 Keep results from different surfaces separate.
